@@ -3,6 +3,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import {
   ChevronDown,
+  Check,
   Box,
   Minus,
   Move,
@@ -81,21 +82,25 @@ function Viewer({
     "init" | "loading" | "map" | "grid" | "failed"
   >("init");
   const [moving, move] = useState(false);
+  const original = useRef(rect);
   const [warning, warn] = useState("");
   const ready = status !== "failed" && status !== "init";
   const { center } = plotFrame(rect, model.slug);
   const quarter = movePlotRect(parcel, rect, center, -Math.PI / 2);
-  const place = useEffectEvent((point: XY) => {
-    if (!moving) return;
-    const next = movePlotRect(parcel, rect, point);
-    if (!next) {
-      warn("Za blisko granicy. Wskaż środek domu w innym miejscu.");
-      return;
-    }
-    onChange(next);
-    warn("");
-    move(false);
+  const place = useEffectEvent((next: XY[]) => {
+    if (moving) onChange(next);
   });
+  function edit(active: boolean) {
+    if (active) original.current = rect;
+    scene.current?.edit(active);
+    move(active);
+    warn("");
+    surface.current?.focus({ preventScroll: true });
+  }
+  function cancelMove() {
+    edit(false);
+    onChange(original.current);
+  }
   const syncPosition = useEffectEvent(() => scene.current?.position(rect));
   useEffect(() => {
     const el = dialog.current!;
@@ -114,7 +119,8 @@ function Viewer({
           model.slug,
           initial,
           (ok) => setStatus(ok ? "map" : "grid"),
-          (point) => place(point),
+          (next) => place(next),
+          (blocked) => warn(blocked ? "Za blisko granicy działki" : ""),
         );
         syncPosition();
         setStatus("loading");
@@ -148,6 +154,9 @@ function Viewer({
         if (consult) {
           e.preventDefault();
           returnToScene();
+        } else if (moving) {
+          e.preventDefault();
+          cancelMove();
         }
       }}
       onClick={(e) => {
@@ -190,8 +199,24 @@ function Viewer({
           tabIndex={0}
           data-moving={moving}
           data-map={status}
-          aria-label="Dom na działce. Przeciągnij w bok lub użyj strzałek w lewo i w prawo, aby obrócić widok."
+          aria-label={
+            moving
+              ? "Przeciągnij dom lub przesuń go strzałkami. Enter zatwierdza, Escape anuluje."
+              : "Dom na działce. Przeciągnij w bok lub użyj strzałek w lewo i w prawo, aby obrócić widok."
+          }
           onKeyDown={(e) => {
+            if (moving) {
+              if (e.key === "Enter") edit(false);
+              if (e.key.startsWith("Arrow")) {
+                e.preventDefault();
+                scene.current?.nudge(
+                  Number(e.key === "ArrowRight") -
+                    Number(e.key === "ArrowLeft"),
+                  Number(e.key === "ArrowDown") - Number(e.key === "ArrowUp"),
+                );
+              }
+              return;
+            }
             if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
               e.preventDefault();
               scene.current?.orbit(e.key === "ArrowLeft" ? -0.3 : 0.3);
@@ -225,7 +250,7 @@ function Viewer({
           ) : status === "init" ? (
             "Przygotowuję model…"
           ) : moving ? (
-            warning || "Wskaż nowe położenie środka domu."
+            warning || "Przeciągnij dom w wybrane miejsce"
           ) : status === "loading" ? (
             "Pobieram zdjęcie lotnicze…"
           ) : status === "grid" ? (
@@ -251,38 +276,48 @@ function Viewer({
 
         {ready && (
           <div className={css.tools}>
-            <button
-              type="button"
-              aria-pressed={moving}
-              onClick={() => {
-                warn("");
-                move(!moving);
-              }}
-            >
-              <Move size={17} />
-              {moving ? "Anuluj" : "Przesuń dom"}
-            </button>
-            <button
-              type="button"
-              onClick={() =>
-                update(quarter ?? [...rect.slice(2), ...rect.slice(0, 2)])
-              }
-            >
-              <RotateCw size={17} /> Obróć o {quarter ? 90 : 180}°
-            </button>
+            {moving ? (
+              <>
+                <button type="button" onClick={cancelMove}>
+                  Anuluj
+                </button>
+                <button
+                  type="button"
+                  className={css.done}
+                  onClick={() => edit(false)}
+                >
+                  <Check size={17} /> Gotowe
+                </button>
+              </>
+            ) : (
+              <>
+                <button type="button" onClick={() => edit(true)}>
+                  <Move size={17} />
+                  Przesuń dom
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    update(quarter ?? [...rect.slice(2), ...rect.slice(0, 2)])
+                  }
+                >
+                  <RotateCw size={17} /> Obróć o {quarter ? 90 : 180}°
+                </button>
 
-            <button
-              type="button"
-              aria-label="Przywróć"
-              title="Przywróć ustawienie"
-              onClick={() => {
-                update(initial);
-                scene.current?.position(initial);
-                scene.current?.frame();
-              }}
-            >
-              <Undo2 size={17} />
-            </button>
+                <button
+                  type="button"
+                  aria-label="Przywróć"
+                  title="Przywróć ustawienie"
+                  onClick={() => {
+                    update(initial);
+                    scene.current?.position(initial);
+                    scene.current?.frame();
+                  }}
+                >
+                  <Undo2 size={17} />
+                </button>
+              </>
+            )}
           </div>
         )}
         <div className={css.note}>Symulacja 3D</div>
@@ -291,7 +326,10 @@ function Viewer({
         type="button"
         ref={trigger}
         className={css.ask}
-        onClick={() => showAdvice(true)}
+        onClick={() => {
+          if (moving) edit(false);
+          showAdvice(true);
+        }}
       >
         Sprawdź z doradcą
       </button>

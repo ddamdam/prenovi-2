@@ -15,6 +15,12 @@ with sync_playwright() as pw:
     p.on('response', lambda r: print("WMS", r.status, r.url) if '/WMS/' in r.url else None)
     requests=[]
     p.on("request", lambda r: requests.append((r.url, r.post_data)))
+    fixture = "--fixture" in sys.argv
+    if fixture:
+        parcel = dict(id="143402_1.0009.44", no="44", town="Marki", region="Mazowieckie",
+                      rings=[[[640000,490000],[640055,490000],[640055,490055],[640000,490055],[640000,490000]]])
+        p.route("**/api/dzialki/",lambda r:r.fulfill(json={"parcel":parcel}))
+        p.route("**/ORTO/WMS/**",lambda r:r.fulfill(status=404))
     p.goto('http://127.0.0.1:3100/projekty/#dzialka', wait_until='domcontentloaded', timeout=65000)
     m=p.locator('#mapa')
     m.locator('.leaflet-container').wait_for(timeout=40000)
@@ -46,7 +52,7 @@ with sync_playwright() as pw:
     canvas=d.locator("canvas")
     canvas.wait_for(timeout=40000)
     try:
-        expect(canvas).to_have_attribute("data-map","map",timeout=42000)
+        expect(canvas).to_have_attribute("data-map","grid" if fixture else "map",timeout=42000)
     except Exception:
         print(errors)
         p.screenshot(path="audyt/dzialka3d-error.png")
@@ -76,22 +82,43 @@ with sync_playwright() as pw:
     assert canvas.screenshot()==before, "vertical drag changed camera"
     p.mouse.wheel(0,180)
     btn(d,"Przesuń dom").click()
+    initial_bearing=bearing()
+    expect(d).to_contain_text("Przeciągnij dom")
+    before=canvas.screenshot()
     canvas.click(position={"x": 28, "y": 142})
-    expect(d).to_contain_text('Za blisko')
-    bounds = canvas.bounding_box()
-    canvas.click(position={"x":bounds["width"]*.5+7,"y":bounds["height"]*.5})
+    assert canvas.screenshot()==before, "tap moved house"
+    p.mouse.move(x,y)
+    p.mouse.down()
+    p.mouse.move(x+55,y+25,steps=4)
+    assert canvas.screenshot()!=before, "no live drag"
+    assert bearing()==initial_bearing
+    p.mouse.up()
+    d.screenshot(path="audyt/parcel-drag.png")
+    btn(d,"Anuluj").click()
+    btn(d,"Przesuń dom").click()
+    assert canvas.screenshot()==before,"cancel did not restore position"
+    p.mouse.move(x,y)
+    p.mouse.down()
+    p.mouse.move(x+61,y-17,steps=3)
+    p.mouse.up()
+    btn(d,"Gotowe").click()
     expect(btn(d,'Przesuń dom')).to_be_visible()
     d.get_by_role('button',name='Obróć o').click()
     d.screenshot(path='audyt/dzialka3d-obrot.png')
-    btn(d,"Podgląd wiadomości").click()
+    submit=btn(d,"Poproś o bezpłatną weryfikację")
+    submit.click()
     expect(d.locator('[role="alert"]')).to_be_visible()
     for name,value in [('given-name','Test'),('email','test@example.org'),('tel','500123456')]:
         d.locator(f'[name="{name}"]').fill(value)
-    btn(d,'Podgląd wiadomości').click()
-    from urllib.parse import unquote
-    mail=unquote(d.get_by_text("Otwórz w poczcie").get_attribute("href"))
-    assert all(v in mail for v in ['MASTER 120','143402_1.0009.44','test@example.org','EPSG:2180'])
+    consent=d.locator('input[type=checkbox]')
+    assert consent.count()==2 and not consent.first.is_checked() and not consent.last.is_checked()
+    consent.first.check()
+    submit.click()
+    expect(d).to_contain_text("Zgłoszenie jest gotowe")
+    assert not d.locator("a[href^='mailto:']").count()
+    assert not any('test@example.org' in url+(body or '') for url,body in requests)
     btn(d,"Edytuj dane").click()
+    expect(consent.first).to_be_checked()
     btn(d,"Przybliż dom").click()
     canvas.focus()
     p.keyboard.press("ArrowRight")
@@ -121,6 +148,11 @@ with sync_playwright() as pw:
             before=canvas.screenshot()
             gesture([(130,300)],[(130,400)])
             assert canvas.screenshot()==before
+            btn(d,"Przesuń dom").click()
+            before=canvas.screenshot()
+            gesture([(180,330)],[(210,345)])
+            assert canvas.screenshot()!=before
+            btn(d,"Gotowe").click()
             initial=bearing()
             gesture([(130,300)],[(240,340)])
             assert abs(initial-bearing())>.2

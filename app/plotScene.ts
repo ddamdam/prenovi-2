@@ -3,7 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { buildModel } from "./architecture";
 import { models, starter87, type Model } from "./houseModels";
 import { plotFrame } from "./plotRoof";
-import type { Parcel, XY } from "./plotGeometry";
+import { movePlotRect, type Parcel, type XY } from "./plotGeometry";
 
 // Same openings as the bespoke STARTER scene, using the lighter shared roof.
 const starter: Model = {
@@ -194,7 +194,8 @@ export function plotScene(
   slug: string,
   initial: XY[],
   onMap: (loaded: boolean) => void,
-  place: (point: XY) => void,
+  place: (rect: XY[]) => void,
+  onLimit: (blocked: boolean) => void,
 ) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
@@ -258,6 +259,20 @@ export function plotScene(
 
   const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, side * 3);
   const controls = new OrbitControls(camera, canvas);
+  const outline = new T.MeshBasicMaterial({ color: 0xffda72 });
+  const guide = new T.Group();
+  const w = model.w + 1.8,
+    d = model.d + 1.8;
+  for (const sign of [-1, 1]) {
+    const along = new T.Mesh(new T.BoxGeometry(w, 0.06, 0.18), outline);
+    const across = new T.Mesh(new T.BoxGeometry(0.18, 0.06, d), outline);
+    along.position.set(0, 0.08, (sign * d) / 2);
+    across.position.set((sign * w) / 2, 0.08, 0);
+    guide.add(along, across);
+  }
+  guide.visible = false;
+  house.add(guide);
+  let current = initial;
   controls.enablePan = false;
   // Orbit in a horizontal circle at a fixed elevation of 38° above the site.
   const polar = T.MathUtils.degToRad(52);
@@ -291,6 +306,7 @@ export function plotScene(
     render();
   }
   function position(rect: XY[]) {
+    current = rect;
     const pose = plotFrame(rect, slug);
     bearing = pose.angle;
     house.position.set(
@@ -299,10 +315,6 @@ export function plotScene(
       origin[1] - pose.center[1],
     );
     house.rotation.y = bearing;
-    camera.position.sub(controls.target);
-    controls.target.copy(house.position).setY(model.top * 0.32);
-    camera.position.add(controls.target);
-    controls.update();
     sun.position.copy(house.position).add(new T.Vector3(-16, 23, 12));
     sun.target.position.copy(house.position);
     render();
@@ -326,32 +338,72 @@ export function plotScene(
   resize();
   position(initial);
 
-  // A tap moves the centre only in explicit placement mode. Dragging or
-  // pinching should only turn or zoom the camera.
-  let start: PointerEvent | null = null;
-  const startTap = (e: PointerEvent) => {
-    start = e.isPrimary && e.button === 0 ? e : null;
-  };
-  const endTap = (e: PointerEvent) => {
-    if (
-      !start ||
-      Math.hypot(e.clientX - start.clientX, e.clientY - start.clientY) > 5
-    )
-      return;
-    const box = canvas.getBoundingClientRect();
-    const ray = new T.Raycaster();
-    ray.setFromCamera(
-      new T.Vector2(
-        ((e.clientX - box.left) * 2) / box.width - 1,
-        1 - ((e.clientY - box.top) * 2) / box.height,
-      ),
-      camera,
-    );
-    const hit = ray.intersectObject(ground)[0]?.point;
-    if (hit) place([origin[0] + hit.x, origin[1] - hit.z]);
-  };
-  canvas.addEventListener("pointerdown", startTap);
-  canvas.addEventListener("pointerup", endTap);
+  // Project relative pointer travel onto the ground. Keep the camera and
+  // grab offset fixed, even when grabbing the roof instead of the centre.
+  let drag: { id: number; x: number; y: number; rect: XY[] } | null = null;
+  let blocked = false;
+  function limit(value: boolean) {
+    if (value === blocked) return;
+    blocked = value;
+    outline.color.setHex(value ? 0xff7959 : 0xffda72);
+    onLimit(value);
+    render();
+  }
+  function shift(from: XY[], dx: number, dy: number) {
+    const { center } = plotFrame(from, slug);
+    const scale = 1 / (camera.zoom * canvas.clientHeight);
+    const angle = controls.getAzimuthalAngle();
+    const right = dx * scale,
+      down = (dy * scale) / Math.cos(polar);
+    const east = right * Math.cos(angle) + down * Math.sin(angle);
+    const north = right * Math.sin(angle) - down * Math.cos(angle);
+    const target: XY = [center[0] + east, center[1] + north];
+    const next = movePlotRect(parcel, from, target);
+    limit(!next);
+    if (next) return position(next);
+    // Keep the last valid placement even when a fast drag overshoots.
+    const start = plotFrame(current, slug).center;
+    let lo = 0,
+      hi = 1,
+      best = current;
+    for (let i = 0; i < 10; i++) {
+      const t = (lo + hi) / 2;
+      const candidate = movePlotRect(parcel, from, [
+        start[0] + (target[0] - start[0]) * t,
+        start[1] + (target[1] - start[1]) * t,
+      ]);
+      if (candidate) {
+        best = candidate;
+        lo = t;
+      } else hi = t;
+    }
+    if (best !== current) position(best);
+  }
+  function startDrag(e: PointerEvent) {
+    if (!guide.visible || !e.isPrimary || e.button !== 0 || drag) return;
+    canvas.setPointerCapture(e.pointerId);
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, rect: current };
+  }
+  function dragHouse(e: PointerEvent) {
+    if (!drag || drag.id !== e.pointerId) return;
+    const x = e.clientX - drag.x,
+      y = e.clientY - drag.y;
+    if (Math.hypot(x, y) < 3 && current === drag.rect) return;
+    shift(drag.rect, x, y);
+  }
+  function endDrag(e: PointerEvent) {
+    if (!drag || drag.id !== e.pointerId) return;
+    const before = drag.rect;
+    drag = null;
+    if (e.type !== "pointerup") position(before);
+    else if (current !== before) place(current);
+    limit(false);
+  }
+  canvas.addEventListener("pointerdown", startDrag);
+  canvas.addEventListener("pointermove", dragHouse);
+  canvas.addEventListener("pointerup", endDrag);
+  canvas.addEventListener("pointercancel", endDrag);
+  canvas.addEventListener("lostpointercapture", endDrag);
   let request: AbortController | null = null;
   function load() {
     request?.abort();
@@ -374,6 +426,21 @@ export function plotScene(
     load,
     frame,
     position,
+    edit(active: boolean) {
+      if (drag) {
+        position(drag.rect);
+        drag = null;
+      }
+      controls.enabled = !active;
+      guide.visible = active;
+      limit(false);
+      render();
+    },
+    nudge(x: number, y: number) {
+      if (!guide.visible || drag) return;
+      shift(current, x * 8, y * 8);
+      place(current);
+    },
     zoom(factor: number) {
       camera.zoom = T.MathUtils.clamp(
         camera.zoom * factor,
@@ -392,8 +459,11 @@ export function plotScene(
       watcher.disconnect();
       controls.removeEventListener("change", render);
       controls.dispose();
-      canvas.removeEventListener("pointerdown", startTap);
-      canvas.removeEventListener("pointerup", endTap);
+      canvas.removeEventListener("pointerdown", startDrag);
+      canvas.removeEventListener("pointermove", dragHouse);
+      canvas.removeEventListener("pointerup", endDrag);
+      canvas.removeEventListener("pointercancel", endDrag);
+      canvas.removeEventListener("lostpointercapture", endDrag);
       scene.traverse((object) => {
         if (object instanceof T.Mesh) {
           object.geometry.dispose();

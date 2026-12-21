@@ -62,8 +62,16 @@
 .stage canvas:active {
   cursor: grabbing;
 }
-.stage canvas[data-moving="true"] {
-  cursor: crosshair;
+.stage canvas[data-moving="true"]:not(:active) {
+  cursor: move;
+}
+.stage:has(canvas[data-moving="true"])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 3px var(--gold);
 }
 .stage:after {
   content: "";
@@ -192,11 +200,14 @@
 .tools button:not(:last-child) {
   padding: 0 17px;
 }
-.tools button[aria-pressed="true"] {
-  background: var(--gold);
-}
 .tools button:last-child {
   background: #eff4ed;
+}
+.tools button.done:last-child {
+  background: var(--gold);
+  width: auto;
+  padding: 0 20px;
+  font-weight: 600;
 }
 .message:not(:empty) {
   bottom: calc(var(--offset) + 80px + env(safe-area-inset-bottom));
