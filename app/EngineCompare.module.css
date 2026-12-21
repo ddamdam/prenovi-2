@@ -1,0 +1,1009 @@
+.tabs,
+.spin,
+.thumbs,
+.dialog button,
+.tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dialog {
+  width: min(97vw, 1640px);
+  max-width: 100vw;
+  height: 95dvh;
+  max-height: 100dvh;
+  background: #f8f8f4;
+  color: var(--green);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+}
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.spin button,
+.pad button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #e8eee8;
+}
+.tabs {
+  background: #edf1ed;
+  border-radius: 28px;
+  padding: 4px;
+  gap: 2px;
+}
+.tabs button {
+  gap: 7px;
+  min-height: 42px;
+  font-size: 15px;
+  padding: 0 16px;
+  border-radius: 24px;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.dialog button[aria-pressed="true"] {
+  background-color: var(--green);
+  color: white;
+}
+.dialog button:active {
+  transform: scale(0.97);
+}
+.stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  background: #e6e5dc;
+  overflow: hidden;
+}
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.stage canvas:active {
+  cursor: grabbing;
+}
+.stage canvas[aria-busy="true"] {
+  cursor: progress;
+}
+.stage:has(canvas[aria-busy="true"])::after {
+  content: "Wczytuję wnętrze…";
+  animation: showLoading 100ms ease-out 250ms backwards;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 24px;
+  padding: 10px 16px;
+  background: #fff;
+  color: var(--green);
+  font-size: 14px;
+  pointer-events: none;
+}
+@keyframes showLoading {
+  from {
+    opacity: 0;
+  }
+}
+.stage canvas[role="slider"] {
+  object-fit: contain;
+  background: #082a25;
+}
+.stage canvas:focus-visible {
+  outline-offset: -4px;
+}
+.hint,
+.status {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  pointer-events: none;
+  background: #0b302ad9;
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 10px 18px;
+  border-radius: 24px;
+}
+.status {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: 90%;
+}
+.pad {
+  display: grid;
+  grid-template-columns: repeat(3, 46px);
+  gap: 4px;
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+}
+.pad button {
+  touch-action: none;
+  user-select: none;
+  background: #ffffffed;
+  box-shadow: 0 2px 8px #13191324;
+}
+.pad button:active {
+  background: var(--gold);
+}
+.pad[data-map="true"] {
+  grid-template-columns: repeat(4, 46px);
+}
+.spin {
+  padding: 10px 16px;
+  gap: 6px;
+}
+.spin output {
+  min-width: 55px;
+  text-align: center;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.spin button:last-child {
+  background: var(--gold);
+  margin-left: 8px;
+}
+
+.dialog .note {
+  font-size: 13px;
+  color: #4d635c;
+  text-align: center;
+  padding: 0 12px 12px;
+  margin: 0;
+  line-height: 1.35;
+}
+@media (hover: hover) {
+  .dialog button:hover:not([aria-pressed="true"]),
+  .launch button:hover {
+    background-color: #dce7dc;
+  }
+}
+@media (max-width: 850px) {
+  .dialog {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .dialog .note span {
+    display: none;
+  }
+  .hint {
+    top: 12px;
+    left: 12px;
+    font-size: 13px;
+  }
+  .pad {
+    bottom: 14px;
+    right: 12px;
+  }
+}
+@media (max-height: 640px) {
+  .dialog .note {
+    display: none;
+  }
+  .spin {
+    padding: 4px 8px;
+  }
+}
+.retryFrame {
+  margin: 0 auto 12px;
+  background: var(--green);
+  color: white;
+  border-radius: 28px;
+  padding: 12px 24px;
+}
+
+.retryFrame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  z-index: 5;
+  pointer-events: auto;
+}
+.native {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  background: #e9e9df;
+}
+.native .stage {
+  height: 100%;
+}
+.native .stage canvas[role="slider"] {
+  object-fit: cover;
+  touch-action: pan-y;
+  background: #c9d6d5 url(/master-120/turn/s14.webp) center/cover no-repeat;
+}
+.native .stage::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #0b221f99,
+    transparent 30%,
+    transparent 73%,
+    #10201d85
+  );
+}
+@container tour (width < 660px) {
+  .native .stage::after {
+    background: linear-gradient(
+      #0b221f99,
+      #0b221f8c 90px,
+      transparent 150px,
+      transparent 75%,
+      #10201d85
+    );
+  }
+}
+.native .orbitActions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4%;
+  padding: 0;
+  pointer-events: none;
+  flex-wrap: nowrap;
+}
+.native .orbitActions > * {
+  pointer-events: auto;
+  border-radius: 32px;
+  box-shadow: 0 3px 14px #0002;
+}
+.native .spin,
+.native button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.native .spin {
+  background: white;
+  color: var(--green);
+  min-height: 46px;
+}
+.native .spin {
+  padding: 3px;
+  gap: 0;
+}
+.native .spin button {
+  background: transparent;
+  width: 40px;
+  height: 40px;
+}
+.native .spin button:hover {
+  background: #e8eee8;
+}
+.native .spin button:last-child {
+  margin: 0;
+  background: #e8eee8;
+}
+
+.native .enter {
+  min-height: 46px;
+}
+@container (width >= 660px) and (aspect-ratio < 1.22) {
+  .native .stage::after {
+    background: linear-gradient(
+      #193832aa,
+      transparent 28%,
+      transparent 78%,
+      #11272080
+    );
+  }
+}
+@container (width < 560px) {
+  .native .orbitActions {
+    gap: 6px;
+    bottom: 10px;
+  }
+  .native .spin button {
+    width: 34px;
+    height: 36px;
+  }
+  .native .spin output {
+    font-size: 13px;
+    min-width: 36px;
+  }
+  .native .enter svg {
+    display: none;
+  }
+  .native .enter {
+    padding: 0 11px;
+    font-size: 13px;
+    min-height: 42px;
+  }
+  .native .spin {
+    min-height: 42px;
+  }
+}
+@container (width < 365px) {
+  .native .enter {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  .native .spin button {
+    width: 32px;
+  }
+}
+.orbitActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px;
+}
+.orbitActions .spin {
+  padding: 0;
+}
+.orbitActions .enter {
+  min-height: 44px;
+  background: var(--gold);
+  border-radius: 24px;
+  padding: 0 20px;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.dialog:is([data-tour="true"], [data-plan="true"]) {
+  width: 100vw;
+  height: 100dvh;
+  border-radius: 0;
+}
+.dialog[data-plan="true"] .pad[data-map="true"],
+.tools,
+.place,
+.thumbs,
+.destination,
+.thumbLabel {
+  pointer-events: auto;
+  box-shadow: 0 3px 20px #15211d24;
+  background: #ffffffed;
+  backdrop-filter: blur(12px);
+  color: var(--green);
+}
+.dialog[data-plan="true"] :is(.hint, .note) {
+  display: none;
+}
+.dialog[data-plan="true"] .stage {
+  isolation: isolate;
+  background: #afa393;
+}
+.dialog[data-plan="true"] .stage::before {
+  content: "";
+  position: absolute;
+  inset: -28px;
+  z-index: -1;
+  pointer-events: none;
+  background: url(/master-120/rooms/0.jpg) center/cover no-repeat;
+  filter: blur(14px) saturate(0.65) brightness(0.84);
+}
+.dialog[data-plan="true"] .pad[data-map="true"] {
+  grid-template-columns: repeat(5, 44px);
+  gap: 1px;
+  border-radius: 30px;
+  padding: 3px;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  z-index: 4;
+}
+.dialog[data-plan="true"] .pad button {
+  box-shadow: none;
+  background: transparent;
+}
+.roomPoints {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.dialog .roomPoints button {
+  position: absolute;
+  translate: -50% -50%;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  background: none;
+  color: white;
+  box-shadow: none;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+.roomPoints button::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: #473a3099;
+  box-shadow:
+    0 0 0 4px #33231240,
+    0 1px 5px #2614099a;
+  transition: scale 150ms ease-out;
+}
+.roomPoints button[aria-current]::before {
+  color: var(--gold);
+  background: var(--green);
+  box-shadow:
+    0 0 0 2px white,
+    0 0 0 7px #ffffff80;
+}
+.roomPoints button span {
+  position: absolute;
+  bottom: 100%;
+  white-space: nowrap;
+  background: var(--green);
+  color: white;
+  font-size: 14px;
+  border-radius: 20px;
+  padding: 6px 12px;
+  opacity: 0;
+  pointer-events: none;
+}
+.roomPoints button:is(:hover, :focus-visible) span {
+  opacity: 1;
+}
+.roomPoints button:is(:hover, :focus-visible)::before {
+  scale: 1.3;
+}
+@media (max-width: 550px) {
+  .dialog .roomPoints button {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .dialog[data-plan="true"] .pad button:hover {
+    background: #e2eee8;
+  }
+}
+.dialog[data-plan="true"] .pad button:active {
+  background: var(--gold);
+}
+.place,
+.tools {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  border-radius: 30px;
+  font-weight: 500;
+  gap: 7px;
+  top: 19px;
+  left: 18px;
+  padding: 0 16px;
+  height: 44px;
+  font-size: 15px;
+}
+.tools {
+  left: auto;
+  top: auto;
+  bottom: 20px;
+  right: 20px;
+  height: auto;
+  gap: 0;
+  padding: 3px;
+}
+.tools button {
+  min-width: 42px;
+  height: 42px;
+  border-radius: 28px;
+  gap: 7px;
+  font-size: 13px;
+}
+.tools button[aria-expanded="true"] {
+  background: #e2eee8;
+}
+.failure {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  z-index: 2;
+  background: white;
+  color: var(--green);
+  border-radius: 18px;
+  text-align: center;
+  padding: 20px;
+  width: min(340px, calc(100% - 32px));
+}
+.failure button {
+  background: var(--green);
+  color: white;
+  min-height: 44px;
+  margin: 14px auto 0;
+  padding: 0 20px;
+  border-radius: 25px;
+}
+.dialog .destination {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #ffffffda;
+  z-index: 1;
+  transition:
+    background 0.16s ease-out,
+    scale 0.16s ease-out;
+  transform-origin: 0 0;
+}
+.dialog .destination:active {
+  transform: translate(-50%, -50%);
+  scale: 0.97;
+}
+.destination span {
+  position: absolute;
+  top: calc(100% + 6px);
+  background: #123d37ef;
+  color: white;
+  border-radius: 20px;
+  white-space: nowrap;
+  font-size: 13px;
+  padding: 5px 12px;
+  opacity: 0;
+  pointer-events: none;
+}
+.destination:focus-visible span {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .destination:hover span {
+    opacity: 1;
+  }
+  .dialog .destination:hover {
+    background: white;
+    scale: 1.04;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialog .destination {
+    transition: none;
+  }
+  .dialog .destination:hover,
+  .dialog .destination:active {
+    scale: 1;
+  }
+}
+.strip {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 340px);
+  z-index: 2;
+}
+.thumbLabel {
+  pointer-events: none;
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 18px;
+  padding: 5px 14px;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.thumbs {
+  padding: 7px 10px;
+  box-shadow: none;
+  backdrop-filter: none;
+  justify-content: safe center;
+  gap: 9px;
+  overflow: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+  width: max-content;
+  border-radius: 50px;
+  background: transparent;
+}
+.dialog .thumbs button {
+  width: clamp(44px, 4.2vw, 60px);
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  box-sizing: border-box;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 2px solid #ffffffeb;
+  box-shadow: 0 1px 6px #0003;
+  opacity: 0.86;
+  scroll-margin-inline: 10px;
+}
+.dialog .thumbs button:hover {
+  opacity: 1;
+  border-color: white;
+  box-shadow: 0 0 0 2px #ffffff90;
+}
+.dialog .thumbs button[aria-pressed="true"] {
+  opacity: 1;
+  outline: 3px solid var(--green);
+  outline-offset: 0;
+  border-color: var(--gold);
+}
+.dialog .thumbs button:focus-visible {
+  outline: 3px solid #ca7200;
+}
+.mini {
+  position: absolute;
+  right: 20px;
+  bottom: 100px;
+  width: clamp(314px, 24vw, 418px);
+  aspect-ratio: 2013/1053;
+  border-radius: 5px;
+  box-shadow: 0 6px 24px #151c2145;
+  z-index: 3;
+}
+.mapDrawing {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #eeede7 url(/master-120/rooms/overhead.jpg) center/100% 100%
+    no-repeat;
+}
+.mapName {
+  position: absolute;
+  white-space: nowrap;
+  left: 0;
+  bottom: calc(100% + 8px);
+  border-radius: 24px;
+  background: #ffffffec;
+  color: var(--green);
+  font-weight: 500;
+  font-size: 14px;
+  padding: 6px 14px;
+  pointer-events: none;
+}
+.mini .pin {
+  position: absolute;
+  padding: 0;
+  background: transparent;
+  border-radius: 2px;
+  touch-action: manipulation;
+}
+.dialog .mini .pin:hover,
+.dialog .mini .pin:focus-visible {
+  background: #fff5;
+}
+.dialog .mini .pin:active {
+  transform: none;
+}
+.pin > span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 4px #ffffff50,
+    0 1px 5px #0007;
+  background: #183334b3;
+  pointer-events: none;
+}
+.mini .pin:is(:hover, :focus-visible) span {
+  background: var(--green);
+}
+.mini .pin[aria-current] span {
+  width: 22px;
+  height: 22px;
+  background: var(--green);
+  border-color: var(--gold);
+}
+.mini .pin svg {
+  color: white;
+  transform: rotate(calc(var(--yaw, 0rad) - 45deg));
+}
+.mini .hideMap {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 7px);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 6px #0003;
+}
+@media (min-width: 1000px) and (min-height: 640px) {
+  .stage {
+    --map-width: min(clamp(154px, 12vw, 216px), 24dvh);
+  }
+  .mini {
+    width: var(--map-width);
+    aspect-ratio: 1053/2013;
+    bottom: 148px;
+  }
+  .mapDrawing {
+    width: calc(100% * 2013 / 1053);
+    height: calc(100% * 1053 / 2013);
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  .mapName {
+    right: 42px;
+    left: auto;
+  }
+  .tools {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: 13px;
+  }
+  .strip {
+    bottom: 66px;
+    max-width: calc(100% - 32px);
+  }
+}
+@media (max-width: 999px) {
+  .strip {
+    max-width: calc(100% - 32px);
+  }
+  .place {
+    top: 12px;
+    left: 12px;
+    height: 36px;
+    font-size: 14px;
+    padding: 0 12px;
+  }
+  .dialog .destination {
+    width: 48px;
+    height: 48px;
+  }
+  .tools {
+    right: 12px;
+    bottom: 92px;
+  }
+  .strip {
+    max-width: calc(100% - 20px);
+  }
+  .mini {
+    width: min(380px, calc(100% - 28px));
+    right: 14px;
+    bottom: 150px;
+  }
+  .tools button {
+    min-width: 44px;
+    height: 44px;
+  }
+}
+@media (max-width: 550px) {
+  .orbitActions {
+    gap: 7px;
+  }
+  .orbitActions .spin {
+    gap: 1px;
+  }
+  .orbitActions .spin output {
+    min-width: 40px;
+    font-size: 14px;
+  }
+  .orbitActions .spin button {
+    width: 40px;
+    height: 40px;
+  }
+  .orbitActions .enter {
+    padding: 0 12px;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .thumbLabel {
+    display: none;
+  }
+  .destination span {
+    font-size: 12px;
+    padding: 4px 9px;
+    opacity: 1;
+  }
+  .mini .hideMap {
+    width: 40px;
+    height: 40px;
+    bottom: calc(100% + 6px);
+  }
+}
+@media (max-height: 500px) {
+  .strip {
+    bottom: 6px;
+    max-width: max(48px, calc(100% - 310px));
+  }
+  .tools {
+    bottom: 8px;
+    right: 8px;
+  }
+  .mini {
+    bottom: 75px;
+    width: min(300px, calc(100% - 28px), calc(185dvh - 300px));
+  }
+  .place {
+    top: 66px;
+    left: 8px;
+  }
+  .orbitActions {
+    padding: 4px;
+  }
+}
+@media (max-width: 550px) and (max-height: 500px) {
+  .strip {
+    max-width: calc(100% - 16px);
+  }
+  .mini {
+    bottom: 126px;
+    width: min(290px, calc(100% - 28px), calc(185dvh - 415px));
+  }
+  .tools {
+    bottom: 74px;
+  }
+}
+@container (width < 560px) {
+  .native .orbitActions .spin button {
+    width: 34px;
+    height: 36px;
+  }
+  .native .orbitActions .enter {
+    padding: 0 10px;
+    white-space: nowrap;
+    min-height: 42px;
+    font-size: 13px;
+  }
+  .native .orbitActions .spin output {
+    min-width: 33px;
+  }
+}
+@container (width < 365px) {
+  .native .orbitActions .spin button {
+    width: 31px;
+  }
+  .native .orbitActions .enter {
+    padding: 0 8px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 999px) {
+  .stage:has(.mini) .destination {
+    visibility: hidden;
+  }
+}
+
+.barSlot {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.presentationBar {
+  position: relative;
+  flex: none;
+  background: white;
+  height: var(--bar);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  padding-inline: clamp(20px, 3vw, 60px);
+  border-bottom: 1px solid #dfe6e1;
+}
+.brand {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.exits,
+.exits a,
+.exits button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.exits {
+  justify-self: end;
+  gap: 16px;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.exits a {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 24px;
+  background: #ffedb9;
+  color: var(--green);
+}
+.exits button {
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: #edf1ed;
+  border-radius: 50%;
+}
+.presentationBar .tabs button[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--green);
+}
+@media (hover: hover) {
+  .tabs button[aria-pressed="false"]:hover,
+  .exits button:hover {
+    background: #dce7dc;
+  }
+  .exits a:hover {
+    background: var(--gold);
+  }
+}
+@media (max-width: 999px) {
+  .tabs button {
+    font-size: 14px;
+    padding: 0 12px;
+  }
+  .tabs button svg {
+    display: none;
+  }
+  .exits {
+    font-size: 14px;
+    gap: 8px;
+  }
+  .exits a {
+    padding: 0 10px;
+    min-height: 40px;
+  }
+  .brand img {
+    width: 118px;
+  }
+}
+@media (max-width: 779px) {
+  .presentationBar {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 46px 48px;
+    padding: 0 14px 6px;
+  }
+  .tabs {
+    grid-row: 2;
+    grid-column: 1/-1;
+    width: min(100%, 440px);
+    justify-self: center;
+    padding: 3px;
+  }
+  .tabs button {
+    flex: auto;
+    font-size: clamp(12px, 3.55vw, 14px);
+    padding: 0 4px;
+    min-height: 40px;
+  }
+  .tabs button:first-child {
+    min-width: 42px;
+  }
+  .exits {
+    font-size: 13px;
+  }
+  .exits a {
+    min-height: 34px;
+    padding: 0 12px;
+  }
+  .brand img {
+    width: clamp(90px, 27vw, 122px);
+  }
+  .exits button {
+    width: 34px;
+    height: 34px;
+  }
+}
+@media (max-width: 360px) {
+  .presentationBar {
+    padding-inline: 9px;
+  }
+  .exits a {
+    gap: 4px;
+  }
+}

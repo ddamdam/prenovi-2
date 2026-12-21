@@ -1,0 +1,39 @@
+.fields {
+  display: grid;
+  gap: var(--field-gap, 12px);
+}
+.fields label {
+  position: relative;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 400;
+}
+.fields input {
+  margin: 0;
+  background: white;
+  min-height: var(--field-height, 52px);
+  padding: 14px 14px 2px;
+  font-size: 16px;
+}
+.fields span {
+  position: absolute;
+  left: 15px;
+  top: calc(var(--field-height, 52px) / 2);
+  transform: translateY(-50%);
+  color: #47615b;
+  pointer-events: none;
+}
+.fields input:focus + span,
+.fields input:not(:placeholder-shown) + span {
+  top: 3px;
+  transform: none;
+  font-size: 11px;
+  font-weight: 500;
+}
+.fields [aria-invalid="true"] {
+  border-color: #9c3620;
+}
+.fields small {
+  color: #9c3620;
+  font-size: 13px;
+}

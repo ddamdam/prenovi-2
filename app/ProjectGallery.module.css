@@ -1,0 +1,184 @@
+.trigger {
+  position: absolute;
+  top: 4%;
+  right: 4%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  background: white;
+  color: #103e38;
+  padding: 0 12px 0 16px;
+  border-radius: 32px;
+  box-shadow: 0 4px 18px #12281c21;
+  font-weight: 500;
+  font-size: 14px;
+}
+.trigger b {
+  border-radius: 16px;
+  background: #edf2ed;
+  padding: 1px 7px;
+  font-size: 12px;
+}
+.modal[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  max-width: 100vw;
+  padding: 0 3vw 22px;
+  background: #091e1b;
+  color: white;
+  border: 0;
+  border-radius: 0;
+  animation: open 0.18s ease-out;
+}
+@keyframes open {
+  from {
+    opacity: 0;
+  }
+}
+.top,
+.main,
+.caption,
+.strip,
+.top > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.top {
+  padding: 16px 0;
+}
+.top > div {
+  gap: 20px;
+}
+.top strong {
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+.top span {
+  color: #c3d1c9;
+  font-size: 14px;
+}
+.main {
+  position: relative;
+  touch-action: pan-y pinch-zoom;
+}
+.main img {
+  object-fit: contain;
+}
+.top button,
+.main button {
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  color: white;
+  background: #0d2520b0;
+  border: 1px solid #ffffff73;
+}
+.caption {
+  margin: 14px 0;
+  font-size: 15px;
+  gap: 8px;
+}
+.caption b {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.strip {
+  width: 100%;
+  overflow-x: auto;
+  position: relative;
+  gap: 10px;
+  padding: 4px;
+  scrollbar-width: thin;
+  justify-content: safe center;
+}
+.strip button {
+  flex: none;
+  position: relative;
+  width: 96px;
+  height: 62px;
+  border-radius: 8px;
+  overflow: hidden;
+  opacity: 0.62;
+  transition: opacity 0.15s;
+}
+.strip img {
+  object-fit: cover;
+}
+.strip button[aria-current="true"] {
+  outline: 2px solid #ffda72;
+  outline-offset: 2px;
+  opacity: 1;
+}
+@media (hover: hover) {
+  .trigger:hover,
+  .top button:hover,
+  .main button:hover {
+    background: #ffda72;
+    color: #103e38;
+  }
+  .strip button:hover {
+    opacity: 1;
+  }
+}
+@media (max-width: 850px) {
+  .trigger {
+    font-size: 13px;
+    gap: 6px;
+    top: 10px;
+    right: 5%;
+    padding-inline: 12px;
+  }
+  .top > div {
+    display: block;
+  }
+  .top span {
+    display: block;
+  }
+  .main button {
+    width: 42px;
+    height: 42px;
+  }
+  .strip button {
+    width: 72px;
+    height: 50px;
+  }
+  .caption {
+    font-size: 13px;
+  }
+  .modal[open] {
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 470px) {
+  .trigger {
+    min-height: 40px;
+    top: 6px;
+  }
+  .main button {
+    align-self: flex-end;
+  }
+  .top strong {
+    font-size: 18px;
+  }
+}
+@media (max-width: 360px) {
+  .trigger b {
+    display: none;
+  }
+}
+@container tour (width < 660px) {
+  .trigger {
+    top: 10px;
+    right: 3%;
+    min-height: 40px;
+  }
+}

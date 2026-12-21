@@ -1,0 +1,305 @@
+.hero {
+  --forest: #0d302a;
+  --height: clamp(530px, 44vw, 810px);
+  background: var(--forest);
+  position: relative;
+  isolation: isolate;
+  color: white;
+}
+.scenery {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: min(68%, calc(50% + 310px));
+  z-index: -1;
+  mask-image: linear-gradient(to right, transparent, #000a 20%, black 37%);
+}
+.scenery img {
+  object-fit: cover;
+  object-position: 50% 54%;
+}
+.hero[data-model="master-160k"] img {
+  object-position: 50% 65%;
+}
+.hero[data-model="prenovi-87"] img {
+  object-position: 50% 62%;
+}
+.hero[data-model="prenovi-156"] img {
+  object-position: 50% 61%;
+}
+@media (min-width: 961px) {
+  .hero[data-model="prenovi-130"] {
+    --height: min(39vw, 750px);
+  }
+  .hero[data-model="prenovi-130"] img,
+  .hero[data-model="prenovi-102"] img {
+    object-position: 74% center;
+  }
+}
+.inner {
+  position: relative;
+  min-height: var(--height);
+  display: flex;
+  align-items: center;
+  padding: 52px 0;
+}
+.gallery,
+.links,
+.links a,
+.meta,
+.heading,
+.heading a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.links a,
+.gallery,
+.heading a {
+  font-weight: 500;
+  min-height: 44px;
+  font-size: 15px;
+}
+.gallery {
+  position: absolute;
+}
+.gallery {
+  bottom: clamp(24px, 2.4vw, 48px);
+  right: 0;
+  border-radius: 40px;
+  padding: 0 20px;
+  background: white;
+  color: var(--green);
+  box-shadow: 0 3px 20px #082a241f;
+}
+.copy {
+  width: min(43%, 535px);
+}
+.meta {
+  font-size: clamp(14px, 1.15vw, 18px);
+  font-weight: 500;
+  gap: 14px;
+}
+.meta span {
+  width: 4px;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+.copy h1 {
+  font-size: clamp(44px, 5.3vw, 92px);
+  letter-spacing: -0.05em;
+  line-height: 1.04;
+  margin: 17px 0 18px;
+  white-space: nowrap;
+}
+.copy p {
+  font-size: clamp(16px, 1.23vw, 20px);
+  color: #e1ebe7;
+  line-height: 1.55;
+  max-width: min(36ch, 94%);
+  margin: 0 0 clamp(22px, 2.4vw, 42px);
+}
+.price {
+  font-size: clamp(28px, 2.3vw, 40px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.links {
+  gap: clamp(16px, 2vw, 34px);
+  margin-top: clamp(24px, 2.3vw, 40px);
+}
+.links a:first-child {
+  min-height: 54px;
+  gap: 16px;
+}
+.links a:first-child:hover {
+  background: white;
+  color: var(--green);
+}
+.links a:last-child:hover {
+  color: var(--gold);
+}
+.gallery:hover {
+  background: var(--gold);
+}
+.visuals {
+  padding-block: clamp(36px, 4vw, 72px);
+}
+.heading {
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.heading h2 {
+  margin: 0;
+  font-size: clamp(28px, 2.8vw, 46px);
+}
+.heading a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.visuals :global(.projectGrid) {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(12px, 1.3vw, 22px);
+}
+.visuals :global(.workTile) {
+  margin: 0;
+  aspect-ratio: 1.25;
+}
+.visuals :global(.workTile) img {
+  object-fit: cover;
+}
+.visuals :global(.projectGrid):has(button:nth-child(3n):last-child) {
+  grid-template-columns: repeat(3, 1fr);
+}
+.visuals :global(.projectGrid):has(button:nth-child(3n):last-child) button {
+  aspect-ratio: 1.48;
+}
+@media (min-width: 1920px) {
+  .scenery {
+    max-width: 1300px;
+    right: calc(50% - 960px);
+  }
+}
+@media (min-width: 1921px) {
+  .scenery {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000a 20%,
+      black 37%,
+      black 85%,
+      transparent
+    );
+  }
+}
+@media (min-width: 961px) and (max-width: 1180px) {
+  .hero {
+    --height: 46vw;
+  }
+  .inner {
+    padding-block: 36px;
+  }
+  .copy h1 {
+    margin-block: 12px;
+  }
+  .copy p {
+    margin-bottom: 16px;
+  }
+  .copy {
+    width: 46%;
+  }
+  .links a {
+    font-size: 14px;
+  }
+  .links a:first-child {
+    padding-inline: 19px;
+  }
+  .copy p {
+    max-width: 31ch;
+  }
+}
+@media (max-width: 960px) {
+  .hero {
+    --photo: clamp(63vw, 60svh, 74vw);
+  }
+  .hero[data-model="prenovi-130"] {
+    --photo: 60vw;
+  }
+  .hero[data-model="prenovi-102"] {
+    --photo: 66vw;
+  }
+  .scenery {
+    width: 100%;
+    height: var(--photo);
+    mask-image: linear-gradient(180deg, black 80%, transparent);
+  }
+  .scenery img {
+    object-position: center;
+  }
+  .inner {
+    padding: calc(var(--photo) - 6px) 0 34px;
+    min-height: 0;
+  }
+  .copy {
+    width: 100%;
+  }
+  .gallery {
+    top: 15px;
+    bottom: auto;
+    min-height: 40px;
+    font-size: 13px;
+    gap: 7px;
+    padding: 0 14px;
+    border-radius: 32px;
+  }
+  .meta {
+    font-size: 14px;
+    gap: 10px;
+  }
+  .copy h1 {
+    font-size: clamp(38px, 11vw, 62px);
+    margin: 10px 0 14px;
+  }
+  .copy p {
+    max-width: 52ch;
+    margin-bottom: 18px;
+    font-size: 15px;
+  }
+  .links a {
+    font-size: 14px;
+  }
+  .links {
+    gap: 18px;
+    margin-top: 22px;
+  }
+  .links a:first-child {
+    min-height: 48px;
+    padding-inline: 18px;
+    gap: 9px;
+  }
+  .visuals :global(.projectGrid),
+  .visuals :global(.projectGrid):has(button:nth-child(3n):last-child) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .visuals :global(.workTile),
+  .visuals :global(.projectGrid):has(button:nth-child(3n):last-child) button {
+    aspect-ratio: 1.12;
+    border-radius: 12px;
+  }
+  .visuals :global(.workTile):last-child:nth-child(odd) {
+    grid-column: 1/-1;
+    aspect-ratio: 1.85;
+  }
+  .visuals :global(.workTile) span {
+    width: 32px;
+    height: 32px;
+    right: 8px;
+    bottom: 8px;
+  }
+  .heading {
+    margin-bottom: 14px;
+    gap: 0;
+  }
+}
+@media (max-width: 370px) {
+  .links {
+    gap: 12px;
+  }
+  .links a {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .links a:first-child {
+    padding-inline: 13px;
+  }
+  .meta {
+    gap: 8px;
+    font-size: 13px;
+  }
+}

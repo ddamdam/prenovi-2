@@ -1,0 +1,527 @@
+[
+  {
+    "slug": "prenovi-102",
+    "name": "STARTER 102",
+    "area": "102,66",
+    "plot": "16,7 × 22,6",
+    "foot": "125,16",
+    "roof": "30°",
+    "bath": "1 + WC",
+    "usable": "",
+    "bedrooms": "3",
+    "plans": [
+      [
+        5,
+        6
+      ]
+    ],
+    "variants": [],
+    "description": "Trzy sypialnie i oddzielny gabinet na jednym poziomie. Część dzienna otwiera się na ogród.",
+    "price": "530 000",
+    "pics": [
+      "prenovi-102-0",
+      "prenovi-102-1",
+      "prenovi-102-2",
+      "prenovi-102-3",
+      "prenovi-102-4"
+    ],
+    "floors": [
+      [
+        "Hol 6,13",
+        "Łazienka 5,43",
+        "Sypialnia 1 12,67",
+        "Sypialnia 2 9,21",
+        "Sypialnia 3 9,02",
+        "Gabinet 8,87",
+        "Salon z jadalnią 27,79",
+        "Kuchnia 10,27",
+        "Pom. gospodarcze 3,58",
+        "WC 1,82",
+        "Korytarz 7,87"
+      ]
+    ],
+    "levels": 1,
+    "type": "Parterowy"
+  },
+  {
+    "slug": "master-120",
+    "name": "MASTER 120",
+    "area": "119,08",
+    "plot": "23,62 × 16,70",
+    "foot": "144,31",
+    "roof": "36°",
+    "bath": "2",
+    "usable": "",
+    "bedrooms": "4",
+    "plans": [
+      [
+        5
+      ]
+    ],
+    "variants": [],
+    "description": "Salon otwarty aż po dach, przeszklenia o wysokości do 4,4 m i cztery sypialnie. Przy otwartej kuchni zaplanowano spiżarnię.",
+    "price": "680 000",
+    "pics": [
+      "master-120-0",
+      "master-120-1",
+      "master-120-2",
+      "master-120-3",
+      "master-120-4"
+    ],
+    "floors": [
+      [
+        "Hol 6,09",
+        "Korytarz 8,23",
+        "Łazienka 1 3,55",
+        "Łazienka 2 7,33",
+        "Sypialnia 1 14,23",
+        "Sypialnia 2 12,38",
+        "Sypialnia 3 9,58",
+        "Sypialnia 4 9,18",
+        "Salon z jadalnią 29,82",
+        "Kuchnia 11,29",
+        "Pom. gospodarcze 4,14",
+        "Spiżarnia 3,26"
+      ]
+    ],
+    "levels": 1,
+    "type": "Parterowy"
+  },
+  {
+    "slug": "prenovi-130",
+    "name": "MASTER 130",
+    "area": "132,04",
+    "plot": "23,70 × 19",
+    "foot": "156,63",
+    "roof": "20°",
+    "bath": "2",
+    "usable": "",
+    "bedrooms": "4",
+    "plans": [
+      [
+        5
+      ]
+    ],
+    "variants": [],
+    "description": "Parterowy dom z czterema sypialniami i dwiema łazienkami. Otwarta kuchnia łączy się z salonem i jadalnią.",
+    "price": "720 000",
+    "pics": [
+      "prenovi-130-0",
+      "prenovi-130-1",
+      "prenovi-130-2",
+      "prenovi-130-3",
+      "prenovi-130-4"
+    ],
+    "floors": [
+      [
+        "Hol 5,03",
+        "Korytarz 11,87",
+        "Łazienka 1 3,20",
+        "Łazienka 2 4,41",
+        "Sypialnia 1 18,53",
+        "Sypialnia 2 12,27",
+        "Sypialnia 3 12,65",
+        "Sypialnia 4 10,02",
+        "Salon z jadalnią 32,46",
+        "Kuchnia 13,10",
+        "Pom. gospodarcze 5,64",
+        "Spiżarnia 2,86"
+      ]
+    ],
+    "levels": 1,
+    "type": "Parterowy"
+  },
+  {
+    "slug": "prenovi-156",
+    "name": "MASTER 156",
+    "area": "156,23",
+    "plot": "26,5 × 22",
+    "foot": "186,34",
+    "roof": "20°",
+    "bath": "2",
+    "usable": "",
+    "bedrooms": "3 lub 4",
+    "plans": [
+      [
+        5
+      ],
+      [
+        7
+      ],
+      [
+        8,
+        9
+      ]
+    ],
+    "variants": [
+      "4 sypialnie i gabinet",
+      "3 sypialnie, gabinet i garaż",
+      "4 sypialnie"
+    ],
+    "description": "Duży salon z przesuwnym oknem HS o szerokości 6 m. Do wyboru trzy układy, w tym wariant z garażem.",
+    "price": "790 000",
+    "pics": [
+      "prenovi-156-0",
+      "prenovi-156-1",
+      "prenovi-156-2",
+      "prenovi-156-3",
+      "prenovi-156-4",
+      "prenovi-156-6",
+      "prenovi-156-10"
+    ],
+    "floors": [
+      [
+        "Hol 4,60",
+        "Łazienka 1 3,69",
+        "Łazienka 2 5,36",
+        "Pralnia 6,42",
+        "Sypialnia 1 15,22",
+        "Sypialnia 2 14,51",
+        "Sypialnia 3 12,73",
+        "Sypialnia 4 12,80",
+        "Gabinet 8,02",
+        "Salon z jadalnią 41,21",
+        "Kuchnia 8,72",
+        "Spiżarnia 4,77",
+        "Korytarz 16,48"
+      ],
+      [
+        "Hol 7,47",
+        "Kuchnia 8,92",
+        "Spiżarnia 4,77",
+        "Salon z jadalnią 34,37",
+        "Korytarz 15,74",
+        "Sypialnia 1 12,05",
+        "Sypialnia 2 16,22",
+        "Sypialnia 3 14,51",
+        "Łazienka 1 4,00",
+        "Łazienka 2 5,36",
+        "Gabinet 7,61",
+        "Garaż 17,92",
+        "Pralnia + pom. gospo. 6,42"
+      ],
+      [
+        "Hol 4,77",
+        "Łazienka 1 3,69",
+        "Łazienka 2 5,36",
+        "Pralnia 6,42",
+        "Sypialnia 1 16,22",
+        "Sypialnia 2 14,51",
+        "Sypialnia 3 12,73",
+        "Sypialnia 4 12,80",
+        "Salon z jadalnią 53,85",
+        "Kuchnia 8,72",
+        "Spiżarnia 4,77",
+        "Korytarz 12,56"
+      ]
+    ],
+    "levels": 1,
+    "type": "Parterowy"
+  },
+  {
+    "slug": "prenovi-160",
+    "name": "MASTER 160",
+    "area": "162,67",
+    "plot": "16,72 × 17,18",
+    "foot": "98,40",
+    "roof": "Płaski",
+    "bath": "2 + WC",
+    "usable": "157,15",
+    "bedrooms": "3 lub 4",
+    "plans": [
+      [
+        5,
+        6
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        11
+      ],
+      [
+        12
+      ],
+      [
+        13
+      ],
+      [
+        14
+      ]
+    ],
+    "variants": [
+      "3 sypialnie i gabinet",
+      "4 sypialnie i gabinet",
+      "3 sypialnie, układ pod garaż"
+    ],
+    "description": "Dwukondygnacyjny dom z płaskim dachem. Gabinet na parterze pozwala oddzielić pracę od prywatnej części na piętrze.",
+    "price": "750 000",
+    "pics": [
+      "prenovi-160-0",
+      "prenovi-160-1",
+      "prenovi-160-2",
+      "prenovi-160-3",
+      "prenovi-160-4",
+      "prenovi-160-7",
+      "prenovi-160-8"
+    ],
+    "floors": [
+      [
+        "Hol 7,34",
+        "WC 2,07",
+        "Pom. gospodarcze 3,53",
+        "Gabinet 8,90",
+        "Kuchnia 11,17",
+        "Salon z jadalnią 48,60",
+        "Schody 3,60"
+      ],
+      [
+        "Hol 4,55",
+        "Łazienka 1 7,56",
+        "Sypialnia 1 24,86",
+        "Łazienka 2 5,94",
+        "Sypialnia 2 15,93",
+        "Sypialnia 3 18,62"
+      ],
+      [
+        "Hol 7,34",
+        "WC 2,07",
+        "Pom. gospodarcze 3,53",
+        "Gabinet 8,90",
+        "Kuchnia 11,17",
+        "Salon z jadalnią 48,60",
+        "Schody 3,6"
+      ],
+      [
+        "Hol 5,63",
+        "Łazienka 1 7,56",
+        "Sypialnia 1 21,46",
+        "Łazienka 2 5,94",
+        "Sypialnia 2 13,95",
+        "Sypialnia 3 13,46",
+        "Sypialnia 4 9,10"
+      ],
+      [
+        "Hol 6,84",
+        "Łazienka 3,05",
+        "Gabinet 10,33",
+        "Salon z jadalnią 44,96",
+        "Kuchnia 9,95",
+        "Pom. gospodarcze 6,16",
+        "Schody 3,60"
+      ],
+      [
+        "Hol 4,55",
+        "Łazienka 1 7,56",
+        "Sypialnia 1 24,86",
+        "Łazienka 2 5,94",
+        "Sypialnia 2 15,93",
+        "Sypialnia 3 18,62"
+      ]
+    ],
+    "levels": 2,
+    "type": "Piętrowy"
+  },
+  {
+    "slug": "master-160k",
+    "name": "MASTER 160K",
+    "area": "162,67",
+    "plot": "16,72 × 17,18",
+    "foot": "98,40",
+    "roof": "Kopertowy 25°",
+    "bath": "2 + WC",
+    "usable": "157,17",
+    "bedrooms": "3 lub 4",
+    "plans": [
+      [
+        5,
+        6
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        11,
+        12
+      ]
+    ],
+    "variants": [
+      "3 sypialnie",
+      "4 sypialnie"
+    ],
+    "description": "Wariant modelu MASTER 160 z dachem kopertowym. Do wyboru dwa układy piętra z trzema lub czterema sypialniami.",
+    "price": "780 000",
+    "pics": [
+      "master-160k-0",
+      "master-160k-1",
+      "master-160k-2",
+      "master-160k-3",
+      "master-160k-4",
+      "master-160k-7",
+      "master-160k-8"
+    ],
+    "floors": [
+      [
+        "Hol 7,34",
+        "WC 2,07",
+        "Pom. gospodarcze 3,53",
+        "Gabinet 8,90",
+        "Kuchnia 11,17",
+        "Salon z jadalnią 48,60",
+        "Schody 3,60"
+      ],
+      [
+        "Hol 4,55",
+        "Łazienka 1 7,56",
+        "Sypialnia 1 24,86",
+        "Łazienka 2 5,94",
+        "Sypialnia 2 15,93",
+        "Sypialnia 3 18,62"
+      ],
+      [
+        "Hol 7,34",
+        "WC 2,07",
+        "Pom. gospodarcze 3,53",
+        "Gabinet 8,90",
+        "Kuchnia 11,17",
+        "Salon z jadalnią 48,60",
+        "Schody 3,60"
+      ],
+      [
+        "Hol 5,63",
+        "Łazienka 1 7,56",
+        "Sypialnia 1 21,46",
+        "Łazienka 2 5,94",
+        "Sypialnia 2 13,95",
+        "Sypialnia 3 13,46",
+        "Sypialnia 4 9,10"
+      ]
+    ],
+    "levels": 2,
+    "type": "Piętrowy"
+  },
+  {
+    "slug": "prenovi-166",
+    "name": "MASTER 166",
+    "area": "168,77",
+    "plot": "16,1 × 21",
+    "foot": "104,50",
+    "roof": "42°",
+    "bath": "3",
+    "usable": "155,50",
+    "bedrooms": "4",
+    "plans": [
+      [
+        5,
+        6
+      ],
+      [
+        11,
+        12
+      ]
+    ],
+    "variants": [],
+    "description": "Cztery sypialnie, gabinet i trzy łazienki pod dwuspadowym dachem. Osobna pralnia ułatwia organizację przestrzeni.",
+    "price": "785 000",
+    "pics": [
+      "prenovi-166-0",
+      "prenovi-166-1",
+      "prenovi-166-2",
+      "prenovi-166-3",
+      "prenovi-166-4",
+      "prenovi-166-7",
+      "prenovi-166-8",
+      "prenovi-166-9",
+      "prenovi-166-10"
+    ],
+    "floors": [
+      [
+        "Hol 8,07",
+        "Łazienka 3,75",
+        "Pom. gospodarcze 3,27",
+        "Gabinet 11,59",
+        "Kuchnia 9,60",
+        "Salon z jadalnią 49,01",
+        "Schody 4,85"
+      ],
+      [
+        "Hol 7,88",
+        "Łazienka 1 4,06",
+        "Sypialnia 1 19,59",
+        "Łazienka 2 5,49",
+        "Pralnia 3,92",
+        "Sypialnia 2 13,72",
+        "Sypialnia 3 12,84",
+        "Sypialnia 4 11,13"
+      ]
+    ],
+    "levels": 2,
+    "type": "Piętrowy"
+  },
+  {
+    "slug": "prenovi-180",
+    "name": "MASTER 180",
+    "area": "183,12",
+    "plot": "20,70 × 18,40",
+    "foot": "113,27",
+    "roof": "20–22°",
+    "bath": "2",
+    "usable": "175,67",
+    "bedrooms": "4",
+    "plans": [
+      [
+        5,
+        6
+      ],
+      [
+        13,
+        7
+      ]
+    ],
+    "variants": [],
+    "description": "Przestronny dom piętrowy z czterema sypialniami i gabinetem. Na obu kondygnacjach znalazło się miejsce na zaplecze gospodarcze.",
+    "price": "895 000",
+    "pics": [
+      "prenovi-180-0",
+      "prenovi-180-1",
+      "prenovi-180-2",
+      "prenovi-180-3",
+      "prenovi-180-4",
+      "prenovi-180-8",
+      "prenovi-180-9",
+      "prenovi-180-10",
+      "prenovi-180-11",
+      "prenovi-180-12"
+    ],
+    "floors": [
+      [
+        "Hol 16,85",
+        "Łazienka 5,00",
+        "Pom. gospodarcze 3,62",
+        "Gabinet 8,73",
+        "Kuchnia 12,12",
+        "Spiżarnia 3,84",
+        "Salon z jadalnią 40,92",
+        "Schody 4,88"
+      ],
+      [
+        "Hol 8,57",
+        "Łazienka 7,44",
+        "Sypialnia 1 17,22",
+        "Sypialnia 2 12,56",
+        "Sypialnia 3 15,04",
+        "Sypialnia 4 14,89",
+        "Garderoba 7,01",
+        "Pralnia 4,43"
+      ]
+    ],
+    "levels": 2,
+    "type": "Piętrowy"
+  }
+]

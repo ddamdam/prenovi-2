@@ -1,0 +1,9 @@
+* text=auto
+*.uasset binary
+*.umap binary
+*.webp binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.woff2 binary
+*.ttf binary

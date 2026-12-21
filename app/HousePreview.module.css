@@ -1,0 +1,391 @@
+.view {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  background: #12241f;
+  color: white;
+  overflow: hidden;
+}
+.photo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.camera {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  height: min(100%, 75cqw);
+  width: min(100%, 235cqh);
+  transform-origin: 63% 73%;
+}
+.camera[data-entrance="true"] {
+  transform: scale(1.645);
+}
+.camera[data-catalog="true"] {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 77%;
+}
+.camera:has(.studio) {
+  transform-origin: 52% 64%;
+}
+.studio {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.studio svg {
+  display: block;
+  position: absolute;
+  width: min(100%, 218cqh);
+  height: min(100%, 114cqw);
+}
+.studio[data-view="front"] svg {
+  /* Use the extra sky and lawn for tall windows; centre the eaves on wide ones. */
+  height: min(114cqw, max(100%, min(100cqw, 100% + 6cqw)));
+  transform: translateY(clamp(-3cqw, calc(50cqh - 50cqw), 0px));
+}
+.studio[data-view="wide"] svg {
+  width: min(100%, 220cqh);
+}
+.studio[data-full="true"] svg {
+  width: min(100%, 200cqh);
+  height: min(100%, 110cqw);
+  transform: none;
+}
+.photo[data-zoom="true"] .studio svg {
+  width: 100%;
+  height: 100%;
+}
+.studio p {
+  z-index: 1;
+  padding: 12px;
+  background: #103e38;
+}
+.elevation,
+.rendering,
+.backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.backdrop {
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.045);
+  filter: blur(11px) brightness(0.86);
+}
+.rendering {
+  overflow: visible;
+}
+.elevation[data-active="false"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.elevation[data-active="true"] {
+  opacity: 1;
+}
+.picture,
+.picture > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.view[data-fill="true"] .camera {
+  width: 100%;
+}
+.sky,
+.lawn {
+  display: none;
+}
+/* Keep the house and its finish masks at the same scale. Only the top
+   quarter of the sky and bottom fifth of the lawn extend to the edges. */
+@container (aspect-ratio < 4/3) {
+  .view[data-fill="true"] .sky,
+  .view[data-fill="true"] .lawn {
+    display: block;
+    position: absolute;
+    inset-inline: 0;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    z-index: 1;
+    --source-width: calc(75cqw * 1672 / 941);
+  }
+  .sky {
+    bottom: 75%;
+    height: calc(50cqh - 18.75cqw);
+    background-size: var(--source-width) 400%;
+    background-position: center top;
+  }
+  .lawn {
+    top: 80%;
+    height: calc(50cqh - 22.5cqw);
+    background-size: var(--source-width) 500%;
+    background-position: center bottom;
+  }
+  .view[data-fill="true"] .picture {
+    isolation: isolate;
+  }
+}
+.picture[data-shot="garden"] {
+  opacity: 0;
+}
+.camera[data-shot="garden"] .picture[data-shot="garden"] {
+  opacity: 1;
+}
+.view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    #0c211f94,
+    transparent 32%,
+    transparent 75%,
+    #0619147a
+  );
+}
+@container (width < 660px) {
+  .view[data-fill="true"]::after {
+    background: linear-gradient(
+      #0b221f88,
+      #0b221f8c 85px,
+      transparent 142px,
+      transparent 75%,
+      #0619147a
+    );
+  }
+}
+.top,
+.bottom {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  inset-inline: clamp(12px, 3.8cqw, 38px);
+  z-index: 1;
+  gap: 6px;
+}
+.top {
+  top: clamp(10px, 4cqh, 32px);
+}
+.top span {
+  margin-right: auto;
+  font-size: clamp(13px, 2.2cqw, 16px);
+  font-weight: 500;
+  text-shadow: 0 1px 5px #0009;
+}
+.bottom {
+  bottom: clamp(12px, 5cqh, 36px);
+  justify-content: center;
+  gap: 12px;
+}
+.view button,
+.switch {
+  background: white;
+  color: #103e38;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 99px;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.view button {
+  min-height: 44px;
+  padding-inline: 18px;
+}
+.top button,
+.view .enlarge {
+  width: 44px;
+  padding: 0;
+}
+.switch {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  padding: 3px;
+  gap: 0;
+}
+.switch::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 3px auto 3px 3px;
+  width: calc(50% - 3px);
+  border-radius: inherit;
+  background: #103e38;
+}
+.switch[data-shot="garden"]::before {
+  transform: translateX(100%);
+}
+.switch[data-side="true"] {
+  grid-template-columns: repeat(3, 1fr);
+}
+.switch[data-side="true"]::before {
+  width: calc((100% - 6px) / 3);
+}
+.switch[data-shot="side"]::before {
+  transform: translateX(100%);
+}
+.switch[data-side="true"][data-shot="garden"]::before {
+  transform: translateX(200%);
+}
+.switch[data-angle="true"] {
+  grid-template-columns: repeat(4, 1fr);
+}
+.switch[data-angle="true"]::before {
+  width: calc((100% - 6px) / 4);
+}
+.switch[data-shot="angle"]::before {
+  transform: translateX(100%);
+}
+.switch[data-angle="true"][data-shot="side"]::before {
+  transform: translateX(200%);
+}
+.switch[data-angle="true"][data-shot="garden"]::before {
+  transform: translateX(300%);
+}
+@container (max-width: 520px) {
+  .view .bottom .switch[data-angle="true"] button {
+    padding-inline: 5px;
+  }
+  .view .bottom:has([data-angle="true"]) {
+    gap: 5px;
+    inset-inline: 4px;
+  }
+  .view .bottom:has([data-angle="true"]) > button:not(.enlarge) {
+    padding-inline: 8px;
+  }
+}
+@container (max-width: 365px) {
+  .view .bottom .switch[data-angle="true"] button {
+    padding-inline: 2px;
+    font-size: 12px;
+  }
+  .bottom:has([data-angle="true"]) > button:not(.enlarge) svg {
+    display: none;
+  }
+}
+.switch button {
+  min-height: 38px;
+  background: transparent;
+}
+.switch [aria-pressed="true"] {
+  color: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .picture[data-shot="garden"],
+  .elevation {
+    transition: opacity 180ms ease-out;
+  }
+  .camera {
+    transition: transform 260ms cubic-bezier(0.22, 0.7, 0.25, 1);
+  }
+  .camera[data-shot="garden"] {
+    transition: none;
+  }
+  .switch::before {
+    transition: transform 180ms cubic-bezier(0.22, 0.75, 0.22, 1);
+  }
+  .view .switch button {
+    transition:
+      color 95ms linear 24ms,
+      transform 150ms ease-out;
+  }
+  section:has(button:focus-visible)
+    .view
+    :is(.camera, .picture, .elevation, .switch button),
+  section:has(button:focus-visible) .switch::before {
+    transition: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .view button:enabled:hover:not([aria-pressed]) {
+    background: #e8efe7;
+  }
+  .switch button[aria-pressed="false"]:hover {
+    background: #103e3810;
+  }
+}
+.view button:focus-visible {
+  outline: 3px solid #eead48;
+  outline-offset: 2px;
+}
+.expanded {
+  border-radius: 0;
+  margin: auto;
+  border: 0;
+  padding: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  background: #0a1714;
+}
+.expanded .camera {
+  width: 100%;
+  height: 100%;
+}
+.expanded .view {
+  background: #0a1714;
+}
+.expanded .photo[data-zoom="true"] {
+  overflow: auto;
+  overscroll-behavior: contain;
+  display: block;
+}
+.photo[data-zoom="true"] .camera {
+  position: relative;
+  width: max(180vw, 155dvh);
+  aspect-ratio: 1672/941;
+  height: auto;
+  min-height: 100%;
+}
+@container (max-width:460px) {
+  .camera[data-catalog="true"]:not([data-entrance="true"])
+    .elevation:has(.backdrop)
+    .rendering {
+    transform: translateY(-2%);
+  }
+  .camera[data-catalog="true"]:not([data-entrance="true"])
+    .elevation[data-tall="true"]:has(.backdrop)
+    .rendering {
+    transform: translateY(-3%) scale(0.91);
+  }
+  .view .switch[data-side="true"] button {
+    padding-inline: 8px;
+  }
+  .view button {
+    padding-inline: 14px;
+    font-size: 13px;
+  }
+  .bottom {
+    gap: 7px;
+  }
+}
+@container (max-width:350px) {
+  .bottom:has([data-side="true"]) {
+    gap: 4px;
+    inset-inline: 5px;
+  }
+  .bottom .switch[data-side="true"] button {
+    padding-inline: 4px;
+  }
+  .bottom button:not(.enlarge) {
+    padding-inline: 10px;
+  }
+}

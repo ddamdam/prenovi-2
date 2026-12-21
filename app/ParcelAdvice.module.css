@@ -1,0 +1,130 @@
+.advice {
+  color: var(--green);
+  width: 100%;
+  margin: auto 0;
+  overflow-wrap: anywhere;
+}
+.advice h2 {
+  font-size: clamp(28px, 2.4vw, 36px);
+  line-height: 1.08;
+  letter-spacing: -0.043em;
+  margin: 16px 0 24px;
+  text-wrap: balance;
+  outline: none;
+}
+.advice form {
+  padding: 0;
+  background: transparent;
+}
+.advice form[hidden] {
+  display: none;
+}
+.advice .summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: #eff4ed;
+  border-radius: 12px;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+.summary svg {
+  flex: none;
+}
+.summary span {
+  display: block;
+  color: #47615b;
+  font-size: 13px;
+  margin-top: 3px;
+}
+.summary button {
+  font-size: 13px;
+  text-decoration: underline;
+  margin-left: auto;
+}
+.advice a.map,
+.advice button.edit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  justify-content: center;
+}
+.advice a.map {
+  margin: -12px 0 12px;
+  justify-content: flex-start;
+}
+.advice .action:is(a, button) {
+  border-radius: 28px;
+  background: var(--gold);
+  color: var(--green);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  width: 100%;
+  margin: 22px 0 8px;
+  transition: background-color 0.15s ease;
+}
+.advice .action:hover {
+  background: #ffe69f;
+}
+.advice button.edit {
+  margin: auto;
+}
+.advice p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #51655f;
+  margin: 12px 0 0;
+}
+.advice p a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.advice label small {
+  font-weight: 400;
+}
+.body {
+  font-size: 15px;
+  line-height: 1.55;
+  white-space: pre-line;
+  user-select: text;
+}
+.consult {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  margin-block: 50px 90px;
+}
+.picture {
+  position: relative;
+  min-height: 220px;
+}
+.picture img {
+  object-fit: cover;
+}
+.consult .advice {
+  padding: clamp(22px, 4vw, 60px);
+}
+.consult .advice h2 {
+  font-size: clamp(32px, 3vw, 48px);
+}
+@media (max-width: 820px) {
+  .consult {
+    grid-template-columns: 1fr;
+  }
+  .picture {
+    min-height: 0;
+    aspect-ratio: 2.4;
+  }
+}
