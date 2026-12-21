@@ -15,7 +15,7 @@ with sync_playwright() as pw:
  def setopt(group,val):
   p.locator('[data-group="'+group+'"]').get_by_role('button',name=val,exact=True).click()
  def summary():
-  button('Podsumowanie')
+  button('Podsumowanie i wycena')
   p.get_by_role('button',name='Powiększ wizualizację').wait_for()
  p.goto('http://127.0.0.1:3100/konfigurator/master-120/',timeout=60000)
  p.get_by_role('button',name='Powiększ wizualizację').wait_for()

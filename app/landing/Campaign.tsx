@@ -14,13 +14,15 @@ import { houses } from "../data";
 import ContactFields from "../ContactFields";
 import css from "./Campaign.module.css";
 
-export default function Campaign() {
+export default function Campaign({ live }: { live: boolean }) {
   const picker = useRef<HTMLDialogElement>(null);
   const pdf = useRef<HTMLAnchorElement>(null);
   const [active, select] = useState(0);
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
   const [summary, preview] = useState<FormData | null>(null);
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
   const house = houses[active];
   return (
     <section className={css.page}>
@@ -62,9 +64,48 @@ export default function Campaign() {
       <div className={css.side}>
         <form
           hidden={!!summary}
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault();
-            preview(new FormData(e.currentTarget));
+            if (pending) return;
+            const fields = new FormData(e.currentTarget);
+            if (live) {
+              setPending(true);
+              setError("");
+              try {
+                const response = await fetch("/api/mail/", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    kind: "plans",
+                    slug: house.slug,
+                    page: location.pathname,
+                    name: fields.get("given-name"),
+                    email: fields.get("email"),
+                    phone: fields.get("tel"),
+                    mailing: fields.has("mailing"),
+                    calls: fields.has("calls"),
+                  }),
+                });
+                if (!response.ok || !(await response.json()).sent) {
+                  setError(
+                    response.status === 429
+                      ? "Spróbuj ponownie za 10 minut."
+                      : response.status === 400
+                        ? "Sprawdź imię i dane kontaktowe."
+                        : "Nie udało się przesłać zgłoszenia. Spróbuj ponownie.",
+                  );
+                  return;
+                }
+              } catch {
+                setError(
+                  "Nie udało się potwierdzić zgłoszenia. Sprawdź połączenie.",
+                );
+                return;
+              } finally {
+                setPending(false);
+              }
+            }
+            preview(fields);
             pdf.current?.click();
           }}
         >
@@ -76,6 +117,7 @@ export default function Campaign() {
           <button
             type="button"
             className={css.pick}
+            disabled={pending}
             aria-haspopup="dialog"
             onClick={() => picker.current?.showModal()}
           >
@@ -107,12 +149,19 @@ export default function Campaign() {
               Telefon
             </label>
           </div>
-          <button className={css.submit} type="submit" disabled={!ready}>
-            Odbierz rzuty w PDF
+          {error && <p role="alert">{error}</p>}
+          <button
+            className={css.submit}
+            type="submit"
+            disabled={!ready || pending}
+          >
+            {pending ? "Wysyłam…" : "Odbierz rzuty w PDF"}
             <Download size={20} />
           </button>
           <small>
-            Demo · Dane pozostają w przeglądarce.{" "}
+            {live
+              ? "Dane otrzyma Prenovi w związku z prośbą o rzuty."
+              : "Demo · Dane pozostają w przeglądarce."}{" "}
             <a href="/polityka-prywatnosci/" target="_blank" rel="noopener">
               Polityka prywatności
             </a>
@@ -135,7 +184,7 @@ export default function Campaign() {
           <a href={"/" + house.slug + "/#rzuty"}>
             Obejrzyj rzuty na stronie <ArrowRight size={16} />
           </a>
-          {summary && (
+          {summary && !live && (
             <details>
               <summary>Podgląd zgłoszenia</summary>
               <p>

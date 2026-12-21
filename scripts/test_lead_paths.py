@@ -46,6 +46,12 @@ with sync_playwright() as pw:
         assert not p.locator("main [download]").count()
     elif "landing" in sys.argv:
         visit('landing/')
+        expect(btn(p, 'Odbierz rzuty w PDF')).to_be_enabled()
+        campaign='domy-przyszlosci/?utm_source=test&gclid=qa'
+        visit(campaign)
+        assert p.url.endswith(campaign)
+        expect(btn(p, 'Odbierz rzuty w PDF')).to_be_enabled()
+        assert "Demo" in p.locator("main form").inner_text(), "Use a demo server for form tests"
         for w,h in [(1440,900),(1280,720),(1024,768),(768,1024),(390,844),(375,667),(320,568)]:
             p.set_viewport_size(dict(width=w,height=h))
             p.wait_for_timeout(450)

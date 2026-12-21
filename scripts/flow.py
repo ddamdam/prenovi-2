@@ -26,7 +26,7 @@ with sync_playwright() as pw:
  p.get_by_role('button',name='Obróć w prawo').click()
  p.wait_for_timeout(500)
  print('turn',p.locator('output').inner_text())
- p.get_by_role('button',name='Podsumowanie',exact=True).click()
+ p.get_by_role('button',name='Podsumowanie i wycena',exact=True).click()
  p.get_by_text('Zapytaj o wycenę',exact=True).click()
  p.wait_for_selector('.selectedFinish')
  p.locator('.selectedFinish summary').click()

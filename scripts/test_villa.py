@@ -29,7 +29,7 @@ with sync_playwright() as pw:
  p.get_by_text('Dalej · Stolarka').click()
  p.wait_for_timeout(550)
  snap('villa-front')
- p.get_by_role('button',name='Podsumowanie',exact=True).click()
+ p.get_by_role('button',name='Podsumowanie i wycena',exact=True).click()
  p.get_by_text('Zapytaj o wycenę',exact=True).click()
  p.wait_for_selector('.selectedFinish')
  assert p.locator('textarea').count()==0

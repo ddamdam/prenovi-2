@@ -45,7 +45,7 @@ with sync_playwright() as pw:
         expect(d).to_be_visible()
         d.get_by_role('button',name='Wybierz układ',exact=True).click()
         d.wait_for(state='hidden')
-        p.get_by_role('button',name='Podsumowanie',exact=True).click()
+        p.get_by_role('button',name='Podsumowanie i wycena',exact=True).click()
         edit=p.get_by_role('button',name="Edytuj – Układ domu")
         expect(edit).to_contain_text(selected)
         p.get_by_role('button',name="Udostępnij",exact=True).click()

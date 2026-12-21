@@ -30,7 +30,7 @@ with sync_playwright() as pw:
  p.get_by_text('Dalej · Stolarka').click()
  p.get_by_text('Dalej · Dodatki').click()
  p.get_by_text('Klimatyzacja',exact=True).click()
- p.get_by_role('button',name='Podsumowanie',exact=True).last.click()
+ p.get_by_role('button',name='Podsumowanie i wycena',exact=True).last.click()
  p.wait_for_timeout(750)
  snap('screenSummary')
  assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")

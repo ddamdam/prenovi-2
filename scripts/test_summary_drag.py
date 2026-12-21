@@ -8,7 +8,7 @@ with sync_playwright() as pw:
     btn("Wybierz układ").click()
     btn("Dach").click()
     p.get_by_text('Cegła',exact=True).first.click()
-    btn("Podsumowanie").click()
+    btn("Podsumowanie i wycena").click()
     group=p.get_by_role('group',name='Ujęcia domu')
     group.wait_for()
     slider=group.locator('[tabindex="0"]')

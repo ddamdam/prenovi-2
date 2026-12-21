@@ -17,6 +17,7 @@ import ParcelFinder from "../ParcelFinder";
 import About, { aboutDescription } from "../About";
 import { heroIds, heroNames } from "../heroNames";
 import CatalogRequest from "../landing/CatalogRequest";
+import { mailEnabled } from "../api/mail/settings";
 const titles: Record<string, string> = {
   "": "Domy z prefabrykatów betonowych",
   hero: "Porównaj wersje strony głównej",
@@ -61,10 +62,13 @@ export default async function Page({ params }: Props) {
   if (hero) return <Home variant={hero} />;
   if (s === "konfigurator") {
     const starter = houses.find((h) => h.slug === "prenovi-87") ?? houses[0];
-    return <Configurator key={s} house={starter} chooseHouse />;
+    return (
+      <Configurator key={s} house={starter} chooseHouse mailEnabled={mailEnabled()} />
+    );
   }
   const model = houses.find((h) => configPath(h) === s);
-  if (model) return <Configurator key={s} house={model} />;
+  if (model)
+    return <Configurator key={s} house={model} mailEnabled={mailEnabled()} />;
   if (Object.hasOwn(guides, s)) return <BuildGuide slug={s} />;
   if (s === "kontakt") return <Contact />;
   if (s === "porownanie") return <Compare />;

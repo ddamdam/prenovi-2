@@ -88,17 +88,6 @@ async function run() {
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   try {
     const smtp = require("nodemailer");
-    const { outputText } = ts.transpileModule(
-      readFileSync("app/api/katalog/route.ts", "utf8"),
-      {
-        compilerOptions: {
-          esModuleInterop: true,
-          module: ts.ModuleKind.CommonJS,
-          target: ts.ScriptTarget.ES2022,
-        },
-      },
-    );
-    const api = {};
     const env = {
       SMTP_HOST: "127.0.0.1",
       SMTP_PORT: String(server.address().port),
@@ -106,23 +95,40 @@ async function run() {
       SMTP_USER: "local",
       SMTP_PASSWORD: "local",
     };
-    new Function("exports", "require", "process", outputText)(
-      api,
-      (id) =>
-        id === "nodemailer"
-          ? {
-              createTransport(opts) {
-                assert.equal(opts.host, "127.0.0.1");
-                assert(opts.requireTLS);
-                return smtp.createTransport({
-                  ...opts,
-                  tls: { ca: readFileSync(cert), servername: "localhost" },
-                });
-              },
-            }
-          : require(id),
-      { env, cwd: () => process.cwd() },
-    );
+    function load(file) {
+      const api = {};
+      const { outputText } = ts.transpileModule(readFileSync(file, "utf8"), {
+        compilerOptions: {
+          esModuleInterop: true,
+          module: ts.ModuleKind.CommonJS,
+          target: ts.ScriptTarget.ES2022,
+        },
+      });
+      new Function("exports", "require", "process", outputText)(
+        api,
+        (id) => {
+          if (id.startsWith(".")) {
+            const local = path.resolve(path.dirname(file), id);
+            return id.endsWith(".json") ? require(local) : load(local + ".ts");
+          }
+          return id === "nodemailer"
+            ? {
+                createTransport(opts) {
+                  assert.equal(opts.host, "127.0.0.1");
+                  assert(opts.requireTLS);
+                  return smtp.createTransport({
+                    ...opts,
+                    tls: { ca: readFileSync(cert), servername: "localhost" },
+                  });
+                },
+              }
+            : require(id);
+        },
+        { env, cwd: () => process.cwd() },
+      );
+      return api;
+    }
+    const api = load("app/api/katalog/route.ts");
     const post = (email) =>
       api
         .POST(
@@ -155,6 +161,67 @@ async function run() {
     console.log(
       "Local STARTTLS SMTP: attachment identical, contact validation, retries and limits OK",
     );
+    const send = load("app/api/mail/route.ts").POST;
+    const request = (data) =>
+      send(
+        new Request("http://localhost/api/mail/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        }),
+      ).then((r) => r.status);
+    const config = {
+      kind: "variant",
+      email: "variant@example.org",
+      slug: "master-120",
+      code: "v1.1.1.0.1.0.1.0.0.0.0.0.1",
+    };
+    assert.equal(await request(config), 503);
+    Object.assign(env, {
+      PRENOVI_MAIL: "smtp",
+      PRENOVI_SITE_URL: "https://site.example.org",
+      LEADS_TO: "leads@example.org",
+    });
+    assert.equal(await request({ ...config, code: "invalid" }), 400);
+    assert.equal(await request({ ...config, slug: "../other" }), 400);
+    assert.equal(
+      await request({ ...config, email: "a@example.org,b@example.org" }),
+      400,
+    );
+    fail = true;
+    assert.equal(await request(config), 502);
+    fail = false;
+    assert.equal(await request(config), 200);
+    assert.match(mail, /To: variant@example.org/);
+    assert(!mail.includes(env.LEADS_TO));
+    const unpack = () => mail.replace(/=\r\n/g, "").replace(/=3D/g, "=");
+    assert(
+      unpack().includes(
+        env.PRENOVI_SITE_URL +
+          "/konfigurator/master-120/?wariant=" +
+          config.code,
+      ),
+    );
+    assert.equal(await request(config), 429);
+    assert.equal(
+      await request({ ...config, mailing: true, email: "optin@example.org" }),
+      200,
+    );
+    assert.match(mail, /To: leads@example.org/);
+    assert(unpack().includes("optin@example.org"));
+    const plans = {
+      kind: "plans",
+      slug: "prenovi-87",
+      name: "Anna",
+      email: "plans@example.org",
+      phone: "500123456",
+      page: "/domy-przyszlosci/",
+    };
+    assert.equal(await request({ ...plans, phone: "xx" }), 400);
+    assert.equal(await request(plans), 200);
+    assert.match(mail, /To: leads@example.org/);
+    assert(unpack().includes("/domy-przyszlosci/"));
+    console.log("Configuration link, optional offers and landing enquiries OK");
   } finally {
     server.close();
   }

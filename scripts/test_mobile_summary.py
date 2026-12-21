@@ -8,7 +8,7 @@ with sync_playwright() as pw:
     p.goto('http://127.0.0.1:3100/konfigurator/prenovi-87/',wait_until='domcontentloaded',timeout=60000)
     def button(name):
         return p.get_by_role('button',name=name,exact=True)
-    summary=button('Podsumowanie')
+    summary=button('Podsumowanie i wycena')
     summary.wait_for(timeout=40000)
     p.evaluate("document.fonts.ready")
     p.wait_for_timeout(800)
@@ -95,7 +95,7 @@ with sync_playwright() as pw:
     p=browser.new_page(viewport=dict(width=390,height=844),is_mobile=True,has_touch=True)
     p.goto('http://127.0.0.1:3100/konfigurator/prenovi-113/',wait_until='load',timeout=60000)
     p.wait_for_timeout(1200)
-    button('Podsumowanie').tap(timeout=40000)
+    button('Podsumowanie i wycena').tap(timeout=40000)
     gallery=p.get_by_role('group',name='Ujęcia domu')
     gallery.wait_for()
     p.wait_for_timeout(650)

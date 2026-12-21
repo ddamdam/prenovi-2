@@ -56,7 +56,7 @@ with sync_playwright() as pw:
  snap("studio-garden-mobile",390,844)
  opt("deck","Bez tarasu")
  snap("studio-lawn",1366,800)
- p.get_by_role("button",name="Podsumowanie",exact=True).last.click()
+ p.get_by_role("button",name="Podsumowanie i wycena",exact=True).last.click()
  snap("studio-summary",1366,800)
  p.keyboard.press('Escape')
  p.get_by_role("button",name="Powiększ wizualizację").click()
@@ -86,10 +86,10 @@ with sync_playwright() as pw:
  contact.locator('input[name="Telefon"]').fill('500 123 456')
  contact.get_by_role('button',name='Wróć do konfiguracji').click()
  contact.wait_for(state='hidden')
- p.get_by_role('button',name='Podsumowanie',exact=True).click()
+ p.get_by_role('button',name='Podsumowanie i wycena',exact=True).click()
  p.get_by_role('button',name='Edytuj – Elewacja').click()
  opt("cladding","Tynk")
- p.get_by_role('button',name='Podsumowanie',exact=True).last.click()
+ p.get_by_role('button',name='Podsumowanie i wycena',exact=True).last.click()
  quote.click()
  assert contact.locator('[name=Region]').input_value()=='Mazowieckie'
  assert contact.locator('[name="Imię"]').input_value()=='Ala'

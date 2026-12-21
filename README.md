@@ -44,6 +44,18 @@ Przed publikacją zweryfikuj ofertę i treści prawne, podłącz obsługę formu
 
 Przy domyślnych ustawieniach `/katalog/` prowadzi do demonstracji na `/katalog-prenovi/`. Dane pozostają w przeglądarce. Aby włączyć dostarczanie załącznika, skonfiguruj na serwerze przed budowaniem `CATALOG_DELIVERY=smtp`, `SMTP_HOST`, `SMTP_PORT` (587 STARTTLS albo 465 TLS), `SMTP_USER`, `SMTP_PASSWORD` i `SMTP_FROM`. Utrzymaj te ustawienia także podczas działania aplikacji. Jedynie adres e-mail trafia do endpointu. Formularz nie zapisuje leadów w CRM. Wysyłka ma limit jednego listu na odbiorcę i 50 łącznie w ciągu 10 minut na proces. W przypadku wielu instancji zastosuj wspólny limit na serwerze wejściowym. Test `node scripts/test_catalog_mail.cjs` sprawdza załącznik i błędy na lokalnym SMTP z tymczasowym certyfikatem. Wymaga OpenSSL.
 
+### Landing reklamowy i wysyłka konfiguracji
+
+`/domy-przyszlosci/` i `/landing/` wyświetlają tę samą stronę bez przekierowania. Parametry kampanii zostają w adresie. Samo zachowanie adresu nie przekazuje danych do narzędzi analitycznych.
+
+Domyślnie formularz landingu pobiera rzuty w PDF lokalnie, a konfigurator otwiera szkic w programie pocztowym klienta. Aby włączyć pocztę serwerową, ustaw przed budową i w środowisku uruchomieniowym:
+
+- `PRENOVI_MAIL=smtp`, `SMTP_HOST`, `SMTP_PORT` (587 STARTTLS albo 465 TLS), `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`
+- `LEADS_TO` z adresem skrzynki przyjmującej zgłoszenia
+- `PRENOVI_SITE_URL` z publicznym adresem HTTPS witryny. Na Vercelu domyślnie używana jest domena produkcyjna projektu z `VERCEL_PROJECT_PRODUCTION_URL`.
+
+Po ponownym wdrożeniu landing przekazuje zgłoszenie wraz z wybranym modelem i zgodami na `LEADS_TO` przed pobraniem PDF. W konfiguratorze klient otrzymuje link z modelem i opcjami. Tylko przy osobnej zgodzie na oferty e-mail wysyłamy także powiadomienie na `LEADS_TO`. Nie ma bezpośredniego zapisu do CRM. Przed kampanią sprawdź dostarczenie na obie skrzynki i skonfiguruj wspólne ograniczenie ruchu dla `/api/mail/` przy wielu instancjach. Lokalny limit wynosi 50 wiadomości w ciągu 10 minut na proces i jedno zgłoszenie danego rodzaju na adres w tym czasie. Test `node scripts/test_catalog_mail.cjs` korzysta wyłącznie z lokalnego serwera SMTP.
+
 ### Porównanie renderów
 
 `/konfigurator/master-120/#unreal` pokazuje dwa zapisane ujęcia tarasu. Wersja przeglądarkowa jest z Three.js, a render pochodzi z projektu opisanego w `unreal/README.md`. Oba obrazy są niezależne od bieżącego wykończenia domu.

@@ -23,6 +23,15 @@ import {
 import LayoutPicker from "./LayoutPicker";
 import ProjectGallery from "./ProjectGallery";
 import { ConfigSummary } from "./ConfigSummary";
+import {
+  groups,
+  initialFinish,
+  changedFrames,
+  extraTitles,
+  addonNames,
+  keys,
+  decode,
+} from "./variantCode";
 import { Form } from "./ui";
 import Link from "next/link";
 import Image from "next/image";
@@ -50,72 +59,6 @@ import {
 import type { Finish, createStarter } from "./starterScene";
 import styles from "./Configurator.module.css";
 
-const joinery = [
-  ["Grafit", "#373c3e"],
-  ["Dąb", "#996c45"],
-  ["Biel", "#faf9f2"],
-] as const;
-const groups = {
-  roof: {
-    id: "roof",
-    title: "Kolor pokrycia",
-    values: [
-      ["Grafit", "#676b6c"],
-      ["Cegła", "#b6563c"],
-      ["Brąz", "#714f40"],
-    ],
-  },
-  plaster: {
-    id: "plaster",
-    title: "Kolor tynku",
-    values: [
-      ["Biel", "#fcfaf4"],
-      ["Piasek", "#e6ceab"],
-      ["Szary", "#b6b5b1"],
-    ],
-  },
-  cladding: {
-    id: "cladding",
-    title: "Wykończenie wejścia",
-    values: [
-      ["Tynk", "stucco"],
-      ["HPL · dąb", "wood"],
-      ["Klinkier", "brick"],
-    ],
-  },
-  frames: {
-    id: "frames",
-    title: "Kolor okien",
-    values: joinery,
-  },
-  entry: { id: "entry", title: "Kolor drzwi wejściowych", values: joinery },
-  gutter: {
-    id: "gutter",
-    title: "Orynnowanie",
-    values: [
-      ["Grafit", "#42464a"],
-      ["Srebro", "#adb2b4"],
-      ["Brąz", "#79543b"],
-    ],
-  },
-  profile: {
-    id: "profile",
-    title: "Wzór pokrycia",
-    values: [
-      ["Dachówka", "tile"],
-      ["Blacha na rąbek", "seam"],
-    ],
-  },
-  deck: {
-    id: "deck",
-    title: "Taras",
-    values: [
-      ["Modrzew", "#c79763"],
-      ["Orzech", "#805637"],
-      ["Bez tarasu", "none"],
-    ],
-  },
-} as const;
 type OptionGroup = (typeof groups)[keyof typeof groups];
 const included = "+0 zł";
 const quoteNeeded = "Do wyceny";
@@ -131,98 +74,13 @@ function StandardItem({ label }: { label: string }) {
 }
 
 const steps = ["Elewacja", "Dach", "Stolarka", "Dodatki"];
-const extras = [
-  { icon: CarFront, title: "Garaż" },
-  { icon: Snowflake, title: "Klimatyzacja" },
-  { icon: PanelsTopLeft, title: "Zmiana układu ścian działowych" },
-  { icon: Zap, title: "Zmiany w instalacji elektrycznej" },
-  { icon: ThermometerSun, title: "Pompa ciepła z podłogówką" },
-];
-const initialFinish = (house: House) => ({
-  entry: 0,
-  gutter: 0,
-  profile: [
-    "prenovi-130",
-    "prenovi-156",
-    "master-120",
-    "prenovi-113",
-    "prenovi-166",
-    "master-160k",
-  ].includes(house.slug)
-    ? 1
-    : 0,
-  cladding: [
-    "master-120",
-    "master-160k",
-    "prenovi-160",
-    "prenovi-113",
-    "prenovi-156",
-  ].includes(house.slug)
-    ? 1
-    : 0,
-  roof: 0,
-  plaster: 0,
-  frames: 0,
-  deck: 0,
-});
+const extras = [CarFront, Snowflake, PanelsTopLeft, Zap, ThermometerSun].map(
+  (icon, i) => ({ icon, title: extraTitles[i] }),
+);
 const initialAngle = 32;
 const normalize = (angle: number) => ((angle % 360) + 360) % 360;
 
 const draftKey = "prenovi:konfiguracja:v1";
-const changedFrames = "Zmiana rodzaju stolarki";
-function addonNames(house: House) {
-  const starter = house.name.startsWith("STARTER");
-  return [
-    ...extras.slice(0, starter ? 5 : 4).map((x) => x.title),
-    ...(starter ? [changedFrames] : []),
-  ];
-}
-const keys = [
-  "plaster",
-  "cladding",
-  "roof",
-  "profile",
-  "gutter",
-  "frames",
-  "entry",
-  "deck",
-] as const;
-
-function decode(house: House, code: string | null) {
-  if (!code || !/^v1(?:\.\d{1,2}){12}$/.test(code)) return;
-  const values = code.split(".").slice(1).map(Number);
-  const next = initialFinish(house);
-  for (const [i, k] of keys.entries()) {
-    const index = values[i];
-    if (
-      index >= groups[k].values.length &&
-      !(
-        k === "cladding" &&
-        house.slug === "prenovi-113" &&
-        index === silverBrick
-      )
-    )
-      return;
-    next[k] = index;
-  }
-  const [roof, deck, plan, bits] = values.slice(keys.length);
-  if (
-    roof > 1 ||
-    deck > 1 ||
-    plan > house.variants.length ||
-    bits >= 2 ** addonNames(house).length
-  )
-    return;
-
-  return {
-    choice: next,
-    roof: !!roof,
-    deck: !!deck,
-    layout: house.variants[plan - 1] || "",
-    addons: addonNames(house).filter((_, i) => bits & (1 << i)),
-  };
-}
-
 function readDraft() {
   try {
     const saved = JSON.parse(localStorage.getItem(draftKey) || "null");
@@ -253,9 +111,11 @@ function readDraft() {
 export default function Configurator({
   house,
   chooseHouse = false,
+  mailEnabled,
 }: {
   house: House;
   chooseHouse?: boolean;
+  mailEnabled: boolean;
 }) {
   const [picker, setPicker] = useState<"initial" | "change" | null>(null);
   const [recent, setRecent] = useState<RecentHouse>();
@@ -1248,11 +1108,10 @@ export default function Configurator({
           <button
             className={styles.summaryTrigger}
             aria-haspopup="dialog"
-            aria-label="Podsumowanie"
             onClick={() => setReview(true)}
           >
             <ClipboardList size={19} />
-            <span>Podsumowanie</span>
+            <span>Podsumowanie i wycena</span>
           </button>
         </div>
         {picker && (
@@ -1272,6 +1131,7 @@ export default function Configurator({
         )}
         {review && (
           <ConfigSummary
+            mailEnabled={mailEnabled}
             house={house}
             choice={choice}
             hasAngle={matchesPreset}

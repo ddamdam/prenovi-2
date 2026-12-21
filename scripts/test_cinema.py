@@ -68,7 +68,7 @@ with sync_playwright() as pw:
         options("deck")
         button("Orzech").click()
         snapshot("garden")
-        button("Podsumowanie").click()
+        button("Podsumowanie i wycena").click()
         page.set_viewport_size(dict(width=390,height=844))
         snapshot("mobile")
         button("Powiększ wizualizację").click()

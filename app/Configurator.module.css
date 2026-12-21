@@ -1167,9 +1167,22 @@
   }
   .summaryTrigger {
     min-height: 48px;
-    padding: 0 clamp(14px, 5vw, 26px);
+    padding: 0 clamp(10px, 3vw, 24px);
     gap: 8px;
     font-size: 15px;
+  }
+}
+@media (max-width: 410px) {
+  .summaryTrigger {
+    font-size: 14px;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  .summaryTrigger svg {
+    display: none;
+  }
+  .price {
+    flex-shrink: 0;
   }
 }
 .config

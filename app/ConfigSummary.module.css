@@ -139,6 +139,76 @@
 .tools {
   margin-bottom: 10px;
 }
+.emailToggle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 46px;
+  margin-bottom: 10px;
+  gap: 9px;
+  border-radius: 30px;
+  background: #eaf2ed;
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 600;
+}
+.emailToggle[aria-expanded="true"] {
+  background: var(--gold);
+}
+.emailPanel {
+  background: #082f29;
+  padding: 16px;
+  border-radius: 14px;
+  margin: 0 0 12px;
+}
+.content .emailPanel p {
+  margin: 0;
+  color: white;
+  line-height: 1.5;
+}
+.emailPanel label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin: 12px 0 5px;
+  font-size: 14px;
+}
+.emailPanel > div {
+  display: flex;
+  gap: 8px;
+}
+.emailPanel input[type="email"] {
+  background: white;
+  color: var(--green);
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 8px;
+  min-height: 44px;
+  border-radius: 8px;
+}
+.emailPanel input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--gold);
+}
+.emailPanel button {
+  padding: 0 14px;
+  border-radius: 8px;
+  background: var(--gold);
+  font-size: 14px;
+  color: var(--green);
+  font-weight: 600;
+}
+.content .emailPanel a {
+  color: var(--gold);
+  font-size: 14px;
+  min-height: 44px;
+}
 .tools button,
 .actions button,
 .share button,
