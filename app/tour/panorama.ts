@@ -70,7 +70,10 @@ export function roomPanorama(redraw: () => void) {
     const maps = await Promise.all(
       axes.map((_, i) =>
         loader
-          .loadAsync("/master-120/panorama/" + index + "-" + i + ".webp")
+          .loadAsync(
+            "/master-120/panorama/" + index + "-" + i + ".webp" +
+              (index === 7 && i < 2 ? "?v=2" : ""),
+          )
           .catch(() => null),
       ),
     );

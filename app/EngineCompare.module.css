@@ -68,10 +68,10 @@
 .stage canvas:active {
   cursor: grabbing;
 }
-.stage canvas[aria-busy="true"] {
+.dialog .stage canvas[aria-busy="true"] {
   cursor: progress;
 }
-.stage:has(canvas[aria-busy="true"])::after {
+.dialog .stage:has(canvas[aria-busy="true"])::after {
   content: "Wczytuję wnętrze…";
   animation: showLoading 100ms ease-out 250ms backwards;
   position: absolute;

@@ -1627,12 +1627,22 @@ export function interior(scene: T.Scene, redraw: () => void) {
   }
   for (let i = 0; i < 6; i++)
     box(980, 1134 + i * 25, 4, 24.5, 0.52, 2.28, stone);
-  box(977, 1199, 11, 166, 1.23, 0.035, oak);
-  for (const z of [1142, 1167, 1187]) {
-    disc(970, z, 6, 1.265, 0.145, ceramic);
-    disc(970, z, 3, 1.41, 0.03, brass);
-  }
-  plant(967, 1250, 1.27, 0.39);
+  // Bath ledge extends from the tile face (x=978) towards the tub.
+  // Horizontal dimensions use plan units, elevations are in metres.
+  const ledge = 1.18;
+  const ledgeX = 966;
+  box(ledgeX, 1199, 25, 166, ledge - 0.038, 0.038, oak, 0.004);
+  // A low ceramic pot and amber pump bottle on a shallow stone tray.
+  box(ledgeX, 1152, 18, 38, ledge, 0.014, stone, 0.006);
+  const tray = ledge + 0.014;
+  disc(ledgeX, 1144, 6.4, tray, 0.075, ceramic);
+  disc(ledgeX, 1144, 6.45, tray + 0.075, 0.012, oak);
+  disc(ledgeX, 1161, 4.7, tray, 0.14, nut);
+  disc(ledgeX, 1161, 4.78, tray + 0.034, 0.065, linen);
+  disc(ledgeX, 1161, 2.45, tray + 0.14, 0.021, brass);
+  disc(ledgeX, 1161, 0.85, tray + 0.161, 0.021, brass);
+  box(ledgeX - 2, 1161, 6.3, 1.7, tray + 0.182, 0.008, brass, 0.003);
+  plant(ledgeX, 1251, ledge, 0.39);
   // Rounded profiles keep the bowl, rim and drain continuous up close.
   function porcelain(
     x: number,

@@ -2,6 +2,8 @@
 
 ## Obrót w przeglądarce
 
+Po każdej zmianie klatek i masek uruchom na końcu `node unreal/orbit-previews.cjs`. Skrypt składa mniejsze ujęcia i ich maski do obrotu w ruchu. Przy podmianie arkuszy odśwież też wersję ich adresów w `app/tour/Orbit.tsx`.
+
 Uruchom `.\unreal\orbit.ps1` z katalogu projektu. Edytor wykona ujęcie rozgrzewkowe i 120 klatek w odstępach co 3° w `unreal/Temp/orbit-v2`. Istniejące pliki są pomijane. Do pełnego ponownego renderu wybierz nowy folder w `orbit.py` oraz `pack.cjs`. Następnie `node unreal/pack.cjs` utworzy serię WebP w dwóch rozdzielczościach do `public/master-120/turn`.
 
 W widoku `/konfigurator/master-120/#360` przeglądarka nakłada wykończenia na gotowe klatki. Po eksporcie geometrii przez `node unreal/export.cjs` odtwórz maski poleceniem `node unreal/finish-masks.cjs`. Oświetlenie i odbicia pochodzą z renderu bazowego.
