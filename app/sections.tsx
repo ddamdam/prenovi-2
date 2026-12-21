@@ -14,7 +14,7 @@ import {
   CalendarDays,
   Factory,
   FileCheck2,
-  House as HouseIcon,
+  Handshake,
   Phone,
   MapPin,
   MoveRight,
@@ -56,7 +56,7 @@ export function Benefits() {
           [CalendarDays, "Nawet w 4 miesiące", "Od wejścia na gotową działkę"],
           [FileCheck2, "Stała cena", "Ustalona w umowie"],
           [Factory, "Własna fabryka", "Produkcja w Adamowicach"],
-          [HouseIcon, "Kompleksowa budowa", "Od projektu po odbiór"],
+          [Handshake, "Pomoc w\u00a0formalnościach", "Wsparcie architekta i doradcy"],
         ].map(([Icon, t, p]) => (
           <div key={String(t)}>
             <Icon strokeWidth={1.4} />

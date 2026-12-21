@@ -652,7 +652,7 @@ p {
 }
 .benefits {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: 1fr 0.9fr 1fr 1.1fr;
   padding: 44px 0;
   gap: 2%;
 }
@@ -957,6 +957,30 @@ footer p {
   display: block;
   margin: 10px 0 20px;
   font-size: 16px;
+}
+.footerSocials {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.footerSocials a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border: 1px solid #ffffff59;
+  border-radius: 50%;
+}
+.footerSocials a:focus-visible {
+  color: var(--gold);
+  border-color: currentColor;
+}
+@media (hover: hover) {
+  .footerSocials a:hover {
+    color: var(--gold);
+    border-color: currentColor;
+  }
 }
 .legal {
   margin-top: 52px;
