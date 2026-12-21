@@ -13,26 +13,12 @@ const ParcelMap = dynamic(() => import("./ParcelMap"), {
   loading: () => <p className={css.wait}>Wczytuję mapę…</p>,
 });
 import { usePlot } from "./PlotSelection";
-type Place = {
-  lat: number;
-  lng: number;
-  name: string;
-  number: boolean;
-  street: boolean;
-  province?: string;
-  county?: string;
-  commune?: string;
-};
-type Match = { id: string; name: string };
-type LookupResult = {
-  parcel?: Parcel;
-  places?: Place[];
-  matches?: Match[];
-  error?: string;
-};
+import { findParcel } from "./findParcel";
+import type { Place, Match, LookupResult, ParcelRequest } from "./parcelLookup";
 type RequestData =
   | { mode: "point"; lat: number; lng: number; fromAddress?: boolean }
-  | { mode: "address" | "id" | "both"; query: string };
+  | { mode: "address" | "id"; query: string }
+  | { mode: "both"; query: string };
 
 function locationText(p: Place) {
   return [
@@ -174,15 +160,8 @@ export default function ParcelFinder({
       let data: LookupResult;
       if (cached) data = cached.data;
       else {
-        const read = async (request: RequestData): Promise<LookupResult> => {
-          const r = await fetch("/api/dzialki/", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(request),
-            signal: controller.signal,
-          });
-          return r.json();
-        };
+        const read = (request: ParcelRequest) =>
+          findParcel(request, controller.signal);
         if (req.mode === "both") {
           const [address, plot] = await Promise.all([
             read({ mode: "address", query: req.query }).catch(
@@ -231,7 +210,7 @@ export default function ParcelFinder({
       } else notify("Spróbuj ponownie lub wybierz działkę na mapie.");
     } catch {
       if (!controller.signal.aborted && !suggest)
-        notify("Nie udało się połączyć. Możesz podać wymiary ręcznie.");
+        notify("Nie udało się pobrać danych. Spróbuj ponownie za chwilę.");
     } finally {
       if (!controller.signal.aborted) setPending(null);
     }
