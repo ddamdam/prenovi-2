@@ -449,7 +449,6 @@ header.navOpen::before {
 }
 .dark:hover,
 .ink .btn:hover,
-.feature .btn:hover,
 .hero .btn:hover {
   background: white;
   color: var(--green);
@@ -475,8 +474,7 @@ header.navOpen::before {
 .card:hover .cardTitle svg {
   transform: translate(2px, -2px);
 }
-.hero,
-.feature {
+.hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -484,8 +482,7 @@ header.navOpen::before {
   color: white;
 }
 .back,
-.hero:after,
-.feature:after {
+.hero:after {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -495,15 +492,13 @@ header.navOpen::before {
 }
 .back img,
 .photo img,
-.feature > img,
 .stage > img {
   object-fit: cover;
 }
 .back img {
   object-position: center 55%;
 }
-.hero:after,
-.feature:after {
+.hero:after {
   content: "";
   background:
     linear-gradient(
@@ -539,7 +534,6 @@ header.navOpen::before {
   background: #d3a53d;
 }
 .hero .eyebrow:before,
-.feature .eyebrow:before,
 .ink .eyebrow:before {
   background: var(--gold);
 }
@@ -580,7 +574,6 @@ p {
   font-size: 17px;
 }
 .intro p,
-.feature p,
 .ink p {
   color: #ffffffe3;
 }
@@ -785,15 +778,6 @@ summary,
 }
 .tall {
   aspect-ratio: 1.1;
-}
-.feature:after {
-  background: linear-gradient(90deg, #061d19de, #14342f33);
-}
-.feature > img {
-  z-index: -1;
-}
-.feature p {
-  max-width: 470px;
 }
 .row,
 .stat,

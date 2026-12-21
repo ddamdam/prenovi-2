@@ -1,0 +1,112 @@
+.band {
+  background: var(--green);
+  color: white;
+}
+.layout {
+  display: grid;
+}
+.copy {
+  position: relative;
+  padding-right: 56%;
+}
+.copy :global(.eyebrow)::before {
+  background: var(--gold);
+}
+.copy h2 {
+  margin: 18px 0 clamp(28px, 3vw, 48px);
+  font-size: clamp(38px, 3.65vw, 58px);
+}
+.item {
+  border-top: 1px solid #ffffff38;
+}
+.item:last-child {
+  border-bottom: 1px solid #ffffff38;
+}
+.item button {
+  scroll-margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: clamp(17px, 1.5vw, 25px) 0;
+  text-align: left;
+  font-size: clamp(21px, 1.65vw, 27px);
+  letter-spacing: -0.025em;
+  color: #d3e2dd;
+}
+.item button svg {
+  flex: none;
+  stroke-width: 1.6;
+}
+.item button[aria-expanded="true"] {
+  cursor: default;
+  color: var(--gold);
+}
+.item p {
+  margin: 0;
+  font-size: clamp(16px, 1.12vw, 18px);
+  line-height: 1.6;
+  color: #edf4f1;
+  text-wrap: pretty;
+}
+.item a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 500;
+  font-size: 15px;
+  min-height: 44px;
+  margin: 8px 0 15px;
+}
+.item a svg {
+  color: var(--gold);
+}
+.photo {
+  position: absolute;
+  inset: 0 0 0 50%;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #204e48;
+}
+.photo img {
+  object-fit: cover;
+}
+@media (hover: hover) {
+  .item button[aria-expanded="false"]:hover,
+  .item a:hover {
+    color: var(--gold);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .item button,
+  .item a {
+    transition: color 150ms ease-out;
+  }
+  .photo img {
+    animation: reveal 200ms ease-out;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0.6;
+  }
+}
+@media (max-width: 800px) {
+  .copy {
+    padding-right: 0;
+  }
+  .copy h2 {
+    font-size: clamp(32px, 7vw, 42px);
+  }
+  .photo {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 1.65;
+    margin-bottom: 20px;
+    border-radius: 14px;
+  }
+  .item a {
+    margin-bottom: 12px;
+  }
+}

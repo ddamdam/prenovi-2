@@ -3,6 +3,7 @@ import { BlogSlider } from "./BlogSlider";
 import BlogPost, { minutes } from "./BlogPost";
 import journal from "./Journal.module.css";
 import HouseLines from "./HouseLines";
+import TechnologyBenefits from "./TechnologyBenefits";
 import ParcelFinder from "./ParcelFinder";
 import HomeHero from "./HomeHero";
 import type { HeroId } from "./heroNames";
@@ -329,22 +330,7 @@ export function Home({
       <div className="mint">
         <Journal home />
       </div>
-      <section className="feature">
-        <Pic id="technologia-0" alt="Fabryka prefabrykatów" sizes="100vw" />
-        <div className="wrap space">
-          <div className="eyebrow">Technologia Prenovi</div>
-          <h2>
-            Z naszej fabryki
-            <br />
-            na Twoją działkę
-          </h2>
-          <p>
-            Ściany i stropy powstają w Adamowicach. Na budowę trafiają gotowe
-            elementy, sprawdzone jeszcze w fabryce.
-          </p>
-          <Button href="/technologia/">Poznaj technologię</Button>
-        </div>
-      </section>
+      <TechnologyBenefits />
       <Trust />
       <Steps />
       <div id="dzialka">
