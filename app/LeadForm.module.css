@@ -71,6 +71,22 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.choiceGroup[aria-label="Region"] .choices {
+  grid-template-columns: repeat(3, 1fr);
+}
+.panel .choiceGroup[aria-label="Region"] .choices button {
+  white-space: nowrap;
+  text-wrap: nowrap;
+}
+@container (max-width: 307px) {
+  .choiceGroup[aria-label="Region"] .choices {
+    grid-template-columns: 1fr 1fr;
+  }
+  .choiceGroup[aria-label="Region"] button:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
 .choices button {
   display: flex;
   align-items: center;

@@ -879,12 +879,7 @@ export function Form({
     <>
       <QuoteChoices
         name="Region"
-        options={[
-          "Mazowieckie",
-          "Trójmiasto +30 km",
-          "Wrocław +30 km",
-          "Inny region",
-        ]}
+        options={["Mazowieckie", "Łódzkie", "Inny region"]}
       />
       <QuoteChoices
         name="Start budowy"
